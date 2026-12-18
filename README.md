@@ -27,7 +27,7 @@ Não precisa instalar nada.
 ## Contato
 
 - GitHub: [@CarlosEdu5](https://github.com/CarlosEdu5)
-- LinkedIn: [Carlos Eduardo](https://www.linkedin.com/in/carlos-eduardo-5b1a4b1b0/)
+- LinkedIn: [Carlos Eduardo](www.linkedin.com/in/carlos-eduardo-95a13a302)
 - E-mail: [elcarloseduardo3@gmail.com](mailto:elcarloseduardo3@gmail.com)
 - Instagram: [@edudu01_](https://www.instagram.com/edudu01_/)
 ---
