@@ -3,7 +3,7 @@
 // Regra de ouro: tudo é validado AQUI no servidor; a validação da tela é só conforto.
 
 // Troque esta data SEMPRE que mudar o texto da Política de Privacidade (fica guardada como prova do aceite).
-const POLITICA_VERSAO = '2026-12-10';
+const POLITICA_VERSAO = '2026-12-18';
 
 const LIMITE_POR_HORA = 8; // tentativas por pessoa, por hora
 const MAX_CORPO = 8 * 1024; // bytes
