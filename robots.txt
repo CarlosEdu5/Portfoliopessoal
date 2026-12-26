@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://[DOMINIO]/sitemap.xml
+Sitemap: https://cantusfaber.pages.dev/sitemap.xml

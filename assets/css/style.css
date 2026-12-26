@@ -13,7 +13,7 @@
   --m500: #4d0c0c;
   --marsala: #520919; /* preenchimentos (botões): branco em cima = 6.7:1 */
   --marsala-hi: #760b22; /* hover */
-  --marsala-lt: #8e223e; /* textos e linhas sobre preto: 8.2:1 */
+  --marsala-lt: #c0566f; /* textos e linhas sobre preto: 4.8:1 */
   --marsala-line: rgba(150, 63, 82, 0.38);
   color-scheme: dark;
 }
