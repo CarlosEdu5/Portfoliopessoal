@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fagulha · Restaurante de brasa na Vila Madalena</title>
+<meta name="description" content="Carnes, legumes e pães feitos na brasa. Veja o cardápio e reserve a sua mesa no Fagulha.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b2371b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../selo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside class="selo-cf" aria-label="Sobre esta página"><span>Projeto conceito: a empresa é fictícia</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
+<header class="topo"><a class="marca" href="#conteudo">Fagulha</a><nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a class="bt" href="#reserva">Reservar mesa</a></nav></header>
+<main id="conteudo">
+<section class="hero"><canvas id="brasa" aria-hidden="true"></canvas>
+<h1>Tudo aqui passa pelo fogo</h1>
+<div class="prato"><img src="costela.webp" width="960" height="720" alt="Costela assada na brasa sobre pedra escura" fetchpriority="high"></div>
+<p>Restaurante de brasa na Vila Madalena. Jantar de terça a sábado, a partir das 19h.</p><a class="bt cheio" href="#reserva">Reservar mesa</a></section>
+<section class="cardapio" id="cardapio" aria-labelledby="t-c"><h2 id="t-c">O cardápio de hoje</h2>
+<div class="carta"><ul id="lista">
+<li data-f="costela"><button type="button" aria-pressed="true"><b>Costela de seis horas</b><span>R$ 98</span><em>Fogo baixo, sal grosso e ervas do quintal</em></button></li>
+<li data-f="bife"><button type="button" aria-pressed="false"><b>Filé com aspargo tostado</b><span>R$ 112</span><em>Tomate assado e molho da própria carne</em></button></li>
+<li data-f="ferro"><button type="button" aria-pressed="false"><b>Vieira no ferro</b><span>R$ 76</span><em>Selada na manteiga, com pão da casa</em></button></li>
+<li data-f="passe"><button type="button" aria-pressed="false"><b>Menu do passe</b><span>R$ 210</span><em>Cinco pratos escolhidos pela cozinha</em></button></li></ul>
+<div class="foto" id="foto"><img src="costela.webp" width="960" height="720" alt=""></div></div></section>
+<section class="casa" id="casa" aria-labelledby="t-casa"><img src="mesa.webp" width="960" height="640" alt="Mesa posta com taças, pão e um prato servido" loading="lazy"><div><h2 id="t-casa">Sente perto da brasa</h2><p>O balcão tem dez lugares e fica de frente para o fogo. As mesas do salão são melhores para grupos. Diga na reserva qual você prefere.</p></div><img src="gente.webp" width="960" height="720" alt="Amigos dividindo a comida, vistos de cima" loading="lazy"></section>
+<section class="reserva" id="reserva" aria-labelledby="t-r"><h2 id="t-r">Sua mesa está quase pronta</h2>
+<form id="f"><p class="frase">Quero uma mesa para <label><span class="so">Pessoas</span><select name="p"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label> pessoas, <label><span class="so">Dia</span><select name="d"></select></label>, às <label><span class="so">Hora</span><select name="h"><option>19:00</option><option selected>20:00</option><option>21:00</option><option>22:00</option></select></label>, <label><span class="so">Lugar</span><select name="l"><option>no balcão</option><option>no salão</option></select></label>.</p><button class="bt cheio" type="submit">Pedir reserva</button><p role="status" id="ok"></p></form></section>
+</main><footer><b>Fagulha</b><span>Vila Madalena, São Paulo</span><span>Fotos: StockSnap, licença CC0</span></footer>
+<script src="app.js" defer></script></body></html>

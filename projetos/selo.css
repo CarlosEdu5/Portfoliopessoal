@@ -1,0 +1,4 @@
+.selo-cf{display:flex;justify-content:center;gap:.4rem 1.2rem;align-items:center;flex-wrap:wrap;background:#1c010c;color:#f3e9df;font:500 .84rem/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:0 1rem;min-height:44px;position:relative;z-index:30}
+.selo-cf a{color:#fff;font-weight:600;text-underline-offset:.25em;padding:.8rem .2rem}
+.selo-cf a:hover{text-decoration-thickness:2px}
+@media print{.selo-cf{display:none}}

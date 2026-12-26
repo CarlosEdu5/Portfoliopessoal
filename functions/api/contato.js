@@ -38,7 +38,37 @@ function origemPermitida(request, env) {
   return origem === proprio || extras.includes(origem);
 }
 
-export async function onRequestPost({ request, env }) {
+// Aviso por e-mail quando chega contato novo (serviço: Resend).
+// Precisa do segredo RESEND_API_KEY no Cloudflare Pages. Sem ele, nada é enviado e o formulário funciona igual.
+// Enquanto o site não tem domínio próprio, o Resend só entrega no e-mail dono da conta: crie a conta com AVISO_PARA.
+// NÃO coloque nome, e-mail, telefone ou mensagem aqui: a Política de Privacidade não cita este serviço.
+const AVISO_PARA = 'cantusfaber@gmail.com';
+const AVISO_DE = 'Site Cantus Faber <onboarding@resend.dev>';
+
+async function avisa(env) {
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: AVISO_DE,
+        to: [AVISO_PARA],
+        subject: 'Chegou um contato novo pelo site',
+        text:
+          'Alguém preencheu o formulário do site da Cantus Faber.\n\n' +
+          'Para ler: https://dash.cloudflare.com/?to=/:account/workers/d1\n' +
+          'Abra o banco cantusfaber-db e a tabela contatos. O mais novo é o de maior id.\n\n' +
+          'O site promete resposta em até um dia útil.',
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) console.error('aviso: o serviço de e-mail respondeu', r.status);
+  } catch (e) {
+    console.error('aviso: falha ao enviar', e && e.name);
+  }
+}
+
+export async function onRequestPost({ request, env, waitUntil }) {
   try {
     if (!env.DB) return resp(500, { ok: false, erro: 'Serviço indisponível no momento.' });
     if (!origemPermitida(request, env)) return resp(403, { ok: false, erro: 'Requisição não permitida.' });
@@ -101,7 +131,10 @@ export async function onRequestPost({ request, env }) {
     )
       .bind(idem, nome, email, telefone || null, plano, mensagem, agora, POLITICA_VERSAO)
       .run();
-    return resp(200, { ok: true, duplicado: !(r.meta && r.meta.changes > 0) });
+    const novo = !!(r.meta && r.meta.changes > 0);
+    // O aviso sai depois da resposta: se falhar, a pessoa não percebe e o contato já está salvo.
+    if (novo && env.RESEND_API_KEY) waitUntil(avisa(env));
+    return resp(200, { ok: true, duplicado: !novo });
   } catch (e) {
     console.error('contato: falha ao processar', e && e.message); // nunca registra os dados da pessoa
     return resp(500, { ok: false, erro: 'Não foi possível enviar agora.' });

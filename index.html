@@ -11,7 +11,7 @@
       name="description"
       content="A Cantus Faber cria landing pages rápidas e bem feitas para pequenos negócios, do design à publicação."
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f4ebe1" />
     <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
     <link
       rel="icon"
@@ -39,7 +39,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261226" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261227" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -57,174 +57,114 @@
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <header>
       <div class="wrap">
-        <a class="brand" href="index.html"
-          ><img src="assets/img/logo.png" alt="" width="34" height="34" />Cantus
-          Faber</a
-        >
-        <button class="menu" aria-label="Abrir menu" aria-expanded="false">
-          ☰
-        </button>
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="34" height="34" />Cantus Faber</a>
+        <button class="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
         <nav aria-label="Principal">
-          <a href="index.html#diferenciais">Diferenciais</a
-          ><a href="index.html#portfolio">Portfólio</a
-          ><a href="index.html#planos">Planos</a
-          ><a href="index.html#faq">Dúvidas</a
-          ><a href="sobre.html">Sobre</a
-          ><a class="cta" href="index.html#contato">Contato</a>
+          <a href="index.html#portfolio">Projetos</a>
+          <a href="index.html#planos">Planos</a>
+          <a href="index.html#faq">Dúvidas</a>
+          <a href="sobre.html">Sobre</a>
+          <a class="cta" href="index.html#contato">Pedir orçamento</a>
         </nav>
       </div>
     </header>
     <main id="conteudo">
-      <div class="hero main">
+      <section class="capa" id="inicio">
+        <canvas id="cordas" aria-hidden="true"></canvas>
         <div class="wrap">
-          <div>
-            <div class="pill" data-r><i></i>Aceitando novos projetos</div>
-            <h1 data-r style="--i: 1">
-              Landing pages que <b id="rot">trazem clientes</b>.
-            </h1>
-            <p data-r style="--i: 2">
-              Páginas rápidas, claras e feitas à mão, para o seu negócio ser
-              encontrado e receber contatos pelo WhatsApp.
-            </p>
-            <div data-r style="--i: 3">
-              <a class="btn solid" href="#contato">Começar meu projeto</a
-              ><a class="btn" href="#planos">Ver planos e preços</a>
-            </div>
-          </div>
-          <img
-            class="mark"
-            src="assets/img/logo.png"
-            alt="Símbolo da Cantus Faber: três laços entrelaçados"
-            width="400"
-            height="400"
-          />
-        </div>
-      </div>
-      <div class="marq" aria-hidden="true">
-        <div>
-          <span>Landing pages</span><span>Mobile first</span
-          ><span>SEO básico</span><span>WhatsApp integrado</span
-          ><span>HTTPS e LGPD</span><span>Manutenção mensal</span>
-        </div>
-      </div>
-
-      <section id="diferenciais">
-        <div class="wrap">
-          <div class="head" data-r>
-            <p class="eyebrow">Diferenciais</p>
-            <h2>Feito para o seu cliente decidir rápido.</h2>
-            <p class="sub">
-              Cada detalhe existe para uma coisa: o visitante entender o que
-              você faz e entrar em contato.
-            </p>
-          </div>
-          <div class="bento">
-            <div class="tile gl w2" data-r>
-              <span>01</span>
-              <h3>Design sob medida</h3>
-              <p>
-                Nada de modelo pronto: a página nasce da sua marca, do seu
-                público e do que você quer vender.
-              </p>
-            </div>
-            <div class="tile gl" data-r>
-              <span>02</span>
-              <h3>Pensado pro celular</h3>
-              <p>
-                A maioria dos clientes chega pelo celular, então a gente começa
-                por ele.
-              </p>
-            </div>
-            <div class="tile gl" data-r>
-              <span>03</span>
-              <h3>Aparece no Google</h3>
-              <p>
-                Títulos, descrições e cadastro no Google feitos do jeito certo.
-              </p>
-            </div>
-            <div class="tile gl" data-r>
-              <span>04</span>
-              <h3>WhatsApp em um toque</h3>
-              <p>Botões e formulário levam o visitante direto até você.</p>
-            </div>
-            <div class="tile gl" data-r>
-              <span>05</span>
-              <h3>Rápido e seguro</h3>
-              <p>Site leve, com HTTPS e cuidado com a privacidade (LGPD).</p>
-            </div>
+          <h1>Landing pages que <b id="rot">trazem clientes</b></h1>
+          <div class="pe">
+            <p>Sites rápidos e feitos à mão para pequenos negócios serem encontrados e receberem contatos pelo WhatsApp.</p>
+            <div class="acoes"><a class="btn solid" href="#contato">Começar meu projeto</a><button class="btn" type="button" id="som" aria-pressed="false">Ligar o som das cordas</button></div>
           </div>
         </div>
       </section>
 
-      <section id="portfolio">
+      <section class="sec" id="portfolio">
         <div class="wrap">
-          <div class="head" data-r>
-            <p class="eyebrow">Portfólio</p>
-            <h2>Como uma página pode ficar.</h2>
-            <p class="sub">
-              Exemplos de projetos. Clique em um para ver os detalhes.
-            </p>
+          <div class="cabec"><h2>Abra, mexa, teste</h2><p class="sub">Cada projeto tem a cara do negócio. Clique para usar a página inteira, no celular ou no computador.</p></div>
+          <div class="proj">
+          <a class="g" href="projetos/jonathan-barber/" style="--cor:#1b3f94">
+            <div class="tx"><div><h3>Jonathan Barber</h3><p>Barbeiro a domicílio em Guarulhos. O cliente monta o corte no desenho e já chama no Instagram.</p></div><span class="selo">Prévia</span></div>
+            <div class="tela"><img src="assets/img/projetos/jonathan-barber.webp" width="960" height="2442" alt="Página do projeto Jonathan Barber" loading="lazy" /></div>
+          </a>
+          <a class="p" href="projetos/fagulha/" style="--cor:#b2371b">
+            <div class="tx"><div><h3>Fagulha</h3><p>Restaurante de brasa, com cardápio que troca o prato e reserva em uma frase.</p></div><span class="selo">Conceito</span></div>
+            <div class="tela"><img src="assets/img/projetos/fagulha.webp" width="960" height="2728" alt="Página do projeto Fagulha" loading="lazy" /></div>
+          </a>
+          <a class="p" href="projetos/nebrina/" style="--cor:#f3c4b4;--txt:#3b1420">
+            <div class="tx"><div><h3>Nebrina</h3><p>Café especial com a embalagem em 3D: dá para girar e trocar a torra.</p></div><span class="selo">Conceito</span></div>
+            <div class="tela"><img src="assets/img/projetos/nebrina.webp" width="960" height="2352" alt="Página do projeto Nebrina" loading="lazy" /></div>
+          </a>
+          <a class="g" href="https://keltolico.pages.dev/" style="--cor:#131c7a">
+            <div class="tx"><div><h3>Keltolico</h3><p>O site do artista Kelvin Cavalcante funciona como o computador dele.</p></div><span class="selo">Prévia</span></div>
+            <div class="tela"><img src="assets/img/projetos/keltolico.webp" width="960" height="616" alt="Página do projeto Keltolico" loading="lazy" /></div>
+          </a>
+          <a class="g" href="projetos/patua/" style="--cor:#ffd034;--txt:#1a1b3a">
+            <div class="tx"><div><h3>Patuá</h3><p>Pet shop em que o visitante dá banho no Caramelo antes de marcar.</p></div><span class="selo">Conceito</span></div>
+            <div class="tela"><img src="assets/img/projetos/patua.webp" width="960" height="2214" alt="Página do projeto Patuá" loading="lazy" /></div>
+          </a>
+          <a class="p" href="projetos/pulso/" style="--cor:#d7f24a;--txt:#15171a">
+            <div class="tx"><div><h3>Pulso</h3><p>Estúdio de treino com cronômetro de circuito que funciona de verdade.</p></div><span class="selo">Conceito</span></div>
+            <div class="tela"><img src="assets/img/projetos/pulso.webp" width="960" height="2472" alt="Página do projeto Pulso" loading="lazy" /></div>
+          </a>
+          <a class="p" href="projetos/cota-norte/" style="--cor:#2f4a3e">
+            <div class="tx"><div><h3>Cota Norte</h3><p>Arquitetura: arraste a hora e veja o sol entrar na planta.</p></div><span class="selo">Conceito</span></div>
+            <div class="tela"><img src="assets/img/projetos/cota-norte.webp" width="960" height="2370" alt="Página do projeto Cota Norte" loading="lazy" /></div>
+          </a>
+          <a class="g" href="projetos/lumi/" style="--cor:#bfe0e2;--txt:#10353b">
+            <div class="tx"><div><h3>Lumi</h3><p>Dentista sem pressa, com a consulta explicada minuto a minuto e agenda na página.</p></div><span class="selo">Conceito</span></div>
+            <div class="tela"><img src="assets/img/projetos/lumi.webp" width="960" height="2526" alt="Página do projeto Lumi" loading="lazy" /></div>
+          </a>
           </div>
-          <div class="chips" id="chips" aria-label="Filtrar por segmento"></div>
-          <div class="cards" id="cards"></div>
+          <p class="nota">Prévia: feita para uma pessoa real, ainda sem lançamento oficial. Conceito: a empresa é inventada, para mostrar o que dá para fazer.</p>
         </div>
-        <dialog id="modal" aria-label="Detalhes do projeto">
-          <div class="box"></div>
-        </dialog>
       </section>
 
-      <section id="planos">
+      <section class="sec junto" id="diferenciais">
+        <div class="wrap lista">
+          <h2>O que vem em todo site</h2>
+          <dl>
+            <div><dt>Design sob medida</dt><dd>Nada de modelo pronto. A página nasce da sua marca, do seu público e do que você quer vender.</dd></div>
+            <div><dt>Pensado pro celular</dt><dd>A maioria dos clientes chega pelo celular, então a gente começa por ele.</dd></div>
+            <div><dt>Pronto pro Google</dt><dd>Títulos, descrições e endereço do jeito que os buscadores leem.</dd></div>
+            <div><dt>WhatsApp em um toque</dt><dd>Botões e formulário levam o visitante direto até você.</dd></div>
+            <div><dt>Rápido e seguro</dt><dd>Site leve, com HTTPS e cuidado com a privacidade (LGPD).</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="sec" id="planos">
         <div class="wrap">
-          <div class="head" data-r>
-            <p class="eyebrow">Planos</p>
-            <h2>Preço claro, sem surpresa.</h2>
-            <p class="sub">
-              Escolha o ponto de partida. O valor final é confirmado na
-              proposta, de acordo com o que o seu projeto pede.
-            </p>
-          </div>
+          <div class="cabec"><h2>Preço claro, sem surpresa</h2><p class="sub">Escolha o ponto de partida. O valor final é confirmado na proposta, de acordo com o que o seu projeto pede.</p></div>
           <div class="plans" id="plans"></div>
-          <p class="note">
-            Valores iniciais por projeto (manutenção por mês). Forma de
-            pagamento combinada na proposta.
-          </p>
+          <p class="note">Valores iniciais por projeto (manutenção por mês). Forma de pagamento combinada na proposta.</p>
         </div>
       </section>
 
-      <section id="processo">
+      <section class="sec passos" id="processo">
         <div class="wrap">
-          <div class="head" data-r>
-            <p class="eyebrow">Processo</p>
-            <h2>Do primeiro papo ao site no ar.</h2>
-          </div>
-          <div class="steps">
-            <div data-r>
-              <h3>Conversa</h3>
-              <p>Entendemos seu negócio e o que o visitante deve fazer.</p>
-            </div>
-            <div data-r>
-              <h3>Proposta</h3>
-              <p>Escopo, prazo e valor combinados antes de começar.</p>
-            </div>
-            <div data-r>
-              <h3>Criação</h3>
-              <p>Design e desenvolvimento, com revisões combinadas.</p>
-            </div>
-            <div data-r>
-              <h3>No ar</h3>
-              <p>Publicamos e acompanhamos os primeiros resultados.</p>
-            </div>
-          </div>
+          <h2>Do primeiro papo ao site no ar</h2>
+          <ol>
+            <li><h3>Conversa</h3><p>Entendemos seu negócio e o que o visitante deve fazer.</p></li>
+            <li><h3>Proposta</h3><p>Escopo, prazo e valor combinados antes de começar.</p></li>
+            <li><h3>Criação</h3><p>Design e desenvolvimento, com revisões combinadas.</p></li>
+            <li><h3>No ar</h3><p>Publicamos e acompanhamos os primeiros resultados.</p></li>
+          </ol>
         </div>
       </section>
 
-      <section id="faq">
+      <section class="sec quem" id="quem">
         <div class="wrap">
-          <div class="head" data-r>
-            <p class="eyebrow">Dúvidas</p>
-            <h2>Perguntas comuns.</h2>
-          </div>
-          <div data-r>
+          <img src="assets/img/dudu-gravura.webp" width="1000" height="1165" alt="Retrato de Carlos Eduardo em estilo de gravura" loading="lazy" />
+          <div><h2>Você fala direto com quem faz</h2><p>Sou o Carlos Eduardo, estudante de Engenharia de Software e fundador da Cantus Faber. Do primeiro desenho à publicação, é comigo.</p><a class="btn" href="sobre.html">Conhecer o Carlos</a></div>
+        </div>
+      </section>
+
+      <section class="sec duvidas" id="faq">
+        <div class="wrap lista">
+          <h2>Perguntas comuns</h2>
+          <div>
             <details>
               <summary>Quanto tempo leva para ficar pronto?</summary>
               <div class="in">
@@ -261,32 +201,26 @@
                 e o restante na entrega.
               </div>
             </details>
+          
           </div>
         </div>
       </section>
 
-      <section id="contato">
+      <section class="sec" id="contato">
         <div class="wrap contact">
-          <div data-r>
-            <p class="eyebrow">Contato</p>
+          <div>
             <h2>Vamos conversar?</h2>
-            <p class="sub">
-              Conte rapidamente o que você precisa. Respondemos em até um dia
-              útil.
-            </p>
-            <div class="via" style="margin-top: 2rem">
-              <a href="https://wa.me/5511964330202">WhatsApp: (11) 96433-0202</a
-              ><a href="mailto:cantusfaber@gmail.com">cantusfaber@gmail.com</a>
-            </div>
+            <p class="sub">Conte rapidamente o que você precisa. Respondemos em até um dia útil.</p>
+            <div class="via"><a href="https://wa.me/5511964330202">WhatsApp: (11) 96433-0202</a><a href="mailto:cantusfaber@gmail.com">cantusfaber@gmail.com</a></div>
           </div>
           <form
-            class="gl"
+            
             id="form"
             name="contato"
             method="post"
             action="/api/contato"
-            data-r
-            style="--i: 1"
+            
+            
           >
             <p class="hp" aria-hidden="true">
               <label
@@ -382,7 +316,8 @@
         </div>
       </div>
     </footer>
-    <script src="assets/js/portfolio.js?v=20261210"></script>
-    <script src="assets/js/app.js?v=20261210" defer></script>
+    <script src="assets/js/portfolio.js?v=20261227"></script>
+    <script src="assets/js/app.js?v=20261227" defer></script>
+    <script src="assets/js/cordas.js?v=20261227" defer></script>
   </body>
 </html>

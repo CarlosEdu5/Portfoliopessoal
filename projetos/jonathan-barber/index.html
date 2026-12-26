@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jonathan Barber · Barbeiro a domicílio em Guarulhos</title>
+<meta name="description" content="Jonathan Barber corta o seu cabelo em casa, em Guarulhos. Monte o seu corte e chame pelo Instagram.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&family=Playball&display=swap">
+<link rel="stylesheet" href="../selo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#montar">Pular para montar o corte</a>
+<aside class="selo-cf" aria-label="Sobre esta página"><span>Prévia do site, ainda não é o oficial</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Jonathan Barber, início"><i class="mini" aria-hidden="true"></i><span>Jonathan<br>Barber</span></a>
+  <a class="bt" href="#montar">Montar meu corte</a>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="poste" aria-hidden="true"><b></b><i></i><b></b></div>
+  <div class="txt">
+    <h1><span>O barbeiro</span> <span>vai até</span> <span>a sua casa</span></h1>
+    <p>Corte a domicílio em Guarulhos, com precisão em cada detalhe. Você não sai do sofá.</p>
+    <a class="bt cheio" href="#montar">Montar meu corte</a>
+  </div>
+  <figure><img src="corte.webp" width="1200" height="1600" alt="Corte com degradê alto e risco lateral, feito pelo Jonathan" fetchpriority="high"></figure>
+</section>
+
+<section class="lupa" aria-labelledby="t-lupa">
+  <div class="lupa-img" id="lupa">
+    <img src="textura.webp" width="900" height="900" alt="Detalhe do topo cacheado e da transição do degradê" loading="lazy">
+    <img src="risco.webp" width="1000" height="748" alt="Risco acompanhando a linha do cabelo" loading="lazy">
+    <img src="bancada.webp" width="700" height="700" alt="Máquinas e pente na bancada" loading="lazy">
+  </div>
+  <div class="lupa-txt">
+    <h2 id="t-lupa">Chega perto</h2>
+    <button type="button" aria-pressed="true" data-n="0"><b>O topo</b>Volume e textura do jeito que o seu cabelo é.</button>
+    <button type="button" aria-pressed="false" data-n="1"><b>O risco</b>Uma linha só, limpa, do começo ao fim.</button>
+    <button type="button" aria-pressed="false" data-n="2"><b>A bancada</b>Máquina e pente vão até você.</button>
+  </div>
+</section>
+
+<section class="montar" id="montar" aria-labelledby="t-montar">
+  <div class="boneco">
+    <svg viewBox="0 0 420 520" role="img" aria-labelledby="t-bon"><title id="t-bon">Desenho do corte escolhido</title>
+      <defs>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop id="f1" offset=".42" stop-color="#17181c"/><stop id="f2" offset=".7" stop-color="#17181c" stop-opacity="0"/></linearGradient>
+        <clipPath id="cab"><path d="M92 214C70 120 128 44 226 42c96-2 146 62 142 148-2 48-12 86-26 122-8 22-16 34-22 48l-46-6c-10-30-8-64-24-84-10-14-30-10-34 6-4 18 0 34-12 40-14-20-14-52-16-78-20-8-60-8-96-24Z"/></clipPath>
+      </defs>
+      <path class="pele" d="M96 206c-8 26-10 44-22 66-6 12-16 22-14 30 2 7 16 8 20 14 5 8-4 14-2 22 2 7 8 7 8 13 0 8-8 12-4 22 6 16 40 16 72 12 14-2 22 8 24 24l4 72c40 30 120 28 158-6-10-60-4-104 12-150 18-50 26-100 14-160C348 90 296 60 226 62 146 66 92 130 96 206Z"/>
+      <g clip-path="url(#cab)"><rect id="lado" x="60" y="30" width="330" height="360" fill="url(#fade)"/><path id="risco" d="M232 214 310 236 352 196" fill="none" stroke="#e9b98f" stroke-width="5" stroke-linejoin="round" pathLength="1"/></g>
+      <path id="topo" d=""/>
+      <path class="pele orelha" d="M212 268c-6-26 22-42 38-22 14 18 4 50-10 66-10 10-22 6-22-8 0-14-4-22-6-36Z"/>
+      <path class="traco" d="M226 270c4-14 18-14 20 0 0 12-8 20-14 28M104 232c10-10 24-10 34-4M112 254c8-4 18-4 24 2M84 340c14 2 24 2 32-2"/>
+    </svg>
+    <p aria-live="polite" id="resumo"></p>
+  </div>
+  <form id="f">
+    <h2 id="t-montar">Monte o seu corte</h2>
+    <fieldset><legend>Degradê</legend>
+      <label><input type="radio" name="d" value="baixo"><span>Baixo</span></label><label><input type="radio" name="d" value="médio" checked><span>Médio</span></label><label><input type="radio" name="d" value="alto"><span>Alto</span></label><label><input type="radio" name="d" value="sem"><span>Sem degradê</span></label></fieldset>
+    <fieldset><legend>Topo</legend>
+      <label><input type="radio" name="t" value="curto"><span>Curto</span></label><label><input type="radio" name="t" value="cacheado" checked><span>Cacheado</span></label><label><input type="radio" name="t" value="com franja"><span>Com franja</span></label></fieldset>
+    <fieldset><legend>Risco</legend>
+      <label><input type="radio" name="r" value="com" checked><span>Com risco</span></label><label><input type="radio" name="r" value="sem"><span>Sem risco</span></label></fieldset>
+    <label class="campo">Bairro em Guarulhos<input name="b" maxlength="40" autocomplete="address-level3"></label>
+    <button class="bt cheio" type="submit">Copiar pedido e abrir o Instagram</button>
+    <p class="ok" role="status" id="ok"></p>
+  </form>
+</section>
+
+<section class="fim">
+  <p>"Isso é arte."</p>
+  <a class="bt claro" href="https://www.instagram.com/01jonathan_barber/" rel="noopener" target="_blank">Ver mais cortes no Instagram</a>
+</section>
+</main>
+<footer><span>Jonathan Barber, barbeiro a domicílio em Guarulhos, SP</span><span>Fotos do perfil @01jonathan_barber</span></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

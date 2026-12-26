@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebrina · Café especial em grão, da serra</title>
+<meta name="description" content="Três torras de café especial em grão. Escolha a sua, veja a embalagem de todos os lados e monte a assinatura.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3c4b4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="../selo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside class="selo-cf" aria-label="Sobre esta página"><span>Projeto conceito: a empresa é fictícia</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
+<div id="tudo" data-torra="clara">
+<header class="topo"><a class="marca" href="#conteudo">nebrina</a><nav aria-label="Principal"><a href="#preparo">Preparo</a><a class="bt" href="#assinatura">Assinar</a></nav></header>
+<main id="conteudo">
+<section class="hero"><h1><span>Café</span> <span>que</span> <span>acorda</span> <span>cedo</span></h1>
+<div class="palco"><canvas id="cena" role="img" aria-label="Embalagem do café Nebrina em 3D. Arraste para girar."></canvas><p class="dica">Arraste para girar</p></div>
+<div class="escolha"><p id="desc" aria-live="polite">Leve e floral, com acidez de fruta amarela. Boa para coador.</p><div role="group" aria-label="Torra"><button type="button" data-t="clara" aria-pressed="true">Clara</button><button type="button" data-t="media" aria-pressed="false">Média</button><button type="button" data-t="escura" aria-pressed="false">Escura</button></div><a class="bt cheio" href="#assinatura">Assinar esta torra</a></div></section>
+<section class="gosto" aria-labelledby="t-g"><h2 id="t-g">O que você vai sentir</h2><dl id="barras"><div><dt>Acidez</dt><dd><i></i></dd></div><div><dt>Doçura</dt><dd><i></i></dd></div><div><dt>Corpo</dt><dd><i></i></dd></div><div><dt>Amargor</dt><dd><i></i></dd></div></dl></section>
+<section class="preparo" id="preparo" aria-labelledby="t-p"><h2 id="t-p">Quantas xícaras hoje?</h2><div class="conta"><div class="xic"><button type="button" id="menos" aria-label="Uma xícara a menos">−</button><output id="n">2</output><button type="button" id="mais" aria-label="Uma xícara a mais">+</button></div><p><b id="gr">24 g</b> de café moído médio</p><p><b id="ml">360 ml</b> de água quente, sem ferver</p><p><b id="te">3 min</b> no coador, em três voltas</p></div><img src="coado.webp" width="960" height="640" alt="Água caindo de uma chaleira branca no coador" loading="lazy"><img src="mesa.webp" width="960" height="640" alt="Café servido num copo, com grãos sobre a mesa" loading="lazy"></section>
+<section class="assina" id="assinatura" aria-labelledby="t-a"><h2 id="t-a">Chega antes de acabar</h2><form id="f"><fieldset><legend>Quanto por mês</legend><label><input type="radio" name="q" value="250" checked><span>250 g</span></label><label><input type="radio" name="q" value="500"><span>500 g</span></label><label><input type="radio" name="q" value="1000"><span>1 kg</span></label></fieldset><p class="tot"><span id="qual">Torra clara, 250 g por mês</span><b id="pr">R$ 42</b></p><button class="bt cheio" type="submit">Começar assinatura</button><p role="status" id="ok"></p></form></section>
+</main><footer><span>Nebrina Cafés</span><span>Serra da Mantiqueira, MG</span><span>Fotos: StockSnap, licença CC0</span></footer></div>
+<script src="app.js" defer></script></body></html>

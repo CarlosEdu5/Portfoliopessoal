@@ -92,8 +92,6 @@
       });
     });
   }
-  // brilho que segue o cursor nos cartões
-  if(hov)document.addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.closest('.gl');if(!g)return;var r=g.getBoundingClientRect();g.style.setProperty('--x',(e.clientX-r.left)+'px');g.style.setProperty('--y',(e.clientY-r.top)+'px')});
   // entrada suave ao rolar
   var els=$$('[data-r],[data-split]'),cps=$$('[data-cp]');$$('.bento,.plans,.cards,.steps').forEach(function(g){$$('[data-r]',g).forEach(function(c,i){c.style.setProperty('--i',i)})});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(x){io.observe(x)})}else els.forEach(function(x){x.classList.add('in')});

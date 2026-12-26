@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cota Norte · Arquitetura residencial em São Paulo</title>
+<meta name="description" content="Escritório de arquitetura residencial. Casas pensadas a partir da luz, do terreno e de quem vai morar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9ebe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../selo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside class="selo-cf" aria-label="Sobre esta página"><span>Projeto conceito: a empresa é fictícia</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
+<header class="topo"><a class="marca" href="#conteudo">Cota Norte</a><nav aria-label="Principal"><a href="#casas">Casas</a><a href="#luz">Luz</a><a href="#contato">Contato</a></nav></header>
+<main id="conteudo">
+<section class="hero"><h1>Casas que sabem onde o sol nasce</h1><div class="hfoto"><img src="varanda.webp" width="960" height="640" alt="Varanda ampla com teto de madeira e vista para o jardim" fetchpriority="high"></div><p>Escritório de arquitetura residencial em São Paulo. O projeto começa no terreno, com uma bússola na mão.</p></section>
+<section class="luz" id="luz" aria-labelledby="t-l"><div class="ltxt"><h2 id="t-l">Arraste a hora e veja a luz entrar</h2><p>Antes da primeira parede, a gente estuda o sol do seu terreno. É assim que o quarto fica fresco e a cozinha acorda clara.</p><label for="hora">Hora do dia <output id="hr">9h</output></label><input type="range" id="hora" min="6" max="18" step="0.25" value="9"></div>
+<svg id="planta" viewBox="0 0 640 520" role="img" aria-labelledby="t-p"><title id="t-p">Planta de uma casa com a luz do sol entrando pelas janelas</title><defs><clipPath id="dentro"><path d="M100 90H540V430H100Z"/></clipPath></defs><path class="piso" d="M100 90H540V430H100Z"/><g id="raios" clip-path="url(#dentro)"></g><g class="par"><path d="M100 90H170M250 90H400M490 90H540V150M540 250V330M540 390V430H430M330 430H100V340M100 240V90"/><path d="M320 90V200M320 260V430M100 290H210M270 290H320M320 300H420M480 300H540"/></g><g class="jan"><path d="M170 90H250M400 90H490M540 150V250M540 330V390M430 430H330M100 340V240"/></g><g class="rot"><text x="120" y="270">Quarto</text><text x="120" y="410">Cozinha</text><text x="345" y="280">Sala</text><text x="440" y="410">Escritório</text></g><circle id="sol" r="13"/></svg></section>
+<section class="casas" id="casas" aria-labelledby="t-k"><div class="cab"><h2 id="t-k">Quatro casas, quatro terrenos</h2><div><button type="button" id="ant" aria-label="Casa anterior">←</button><button type="button" id="pro" aria-label="Próxima casa">→</button></div></div>
+<ul id="trilho" tabindex="0" aria-label="Casas, role para o lado"><li><img src="mata.webp" width="960" height="640" alt="Casa de vidro suspensa entre árvores altas" loading="lazy"><h3>Casa na mata</h3><p>Suspensa em pilares, para nenhuma árvore sair do lugar.</p></li><li><img src="piscina.webp" width="960" height="720" alt="Casa branca com piscina e vista aberta" loading="lazy"><h3>Casa do mirante</h3><p>A escada virou arquibancada para o fim de tarde.</p></li><li><img src="noite.webp" width="960" height="642" alt="Casa escura e baixa num campo sob céu carregado" loading="lazy"><h3>Casa do vento</h3><p>Baixa e escura, protegida do lado que venta.</p></li><li><img src="tarde.webp" width="960" height="640" alt="Sobrado claro com o sol baixo atrás" loading="lazy"><h3>Casa poente</h3><p>Janelas menores onde o sol castiga à tarde.</p></li></ul></section>
+<section class="contato" id="contato"><img src="viga.webp" width="960" height="640" alt="Telhado em ângulo com janela acesa" loading="lazy"><div><h2>Conte como é o seu terreno</h2><p>Fotos do celular já ajudam. A primeira conversa é para entender o lugar e a sua rotina.</p><a class="bt" href="mailto:contato@cotanorte.example">Escrever para o escritório</a></div></section>
+</main><footer><span>Cota Norte Arquitetura</span><span>Pinheiros, São Paulo</span><span>Fotos: StockSnap, licença CC0</span></footer>
+<script src="app.js" defer></script></body></html>
