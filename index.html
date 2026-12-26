@@ -31,7 +31,7 @@
       content="A Cantus Faber cria landing pages rápidas e bem feitas para pequenos negócios, do design à publicação."
     />
     <meta property="og:url" content="https://cantusfaber.pages.dev/" />
-    <meta property="og:image" content="https://cantusfaber.pages.dev/assets/img/og.png" />
+    <meta property="og:image" content="https://cantusfaber.pages.dev/assets/img/og.png?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +39,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261228" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261229" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,54 +70,28 @@
     </header>
     <main id="conteudo">
       <section class="capa" id="inicio">
-        <canvas id="cordas" aria-hidden="true"></canvas>
         <div class="wrap">
-          <h1>Landing pages que <b id="rot">trazem clientes</b></h1>
-          <div class="pe">
-            <p>Sites rápidos e feitos à mão para pequenos negócios serem encontrados e receberem contatos pelo WhatsApp.</p>
-            <div class="acoes"><a class="btn solid" href="#contato">Começar meu projeto</a><button class="btn" type="button" id="som" aria-pressed="false">Ligar o som das cordas</button></div>
+          <h1>Sites profissionais para pequenos negócios</h1>
+          <div class="ao-lado">
+            <p>Feitos sob medida, do desenho à publicação, para o cliente encontrar você e chamar no WhatsApp.</p>
+            <div class="acoes"><a class="btn solid" href="#contato">Pedir orçamento</a><a class="btn" href="#portfolio">Ver projetos</a></div>
           </div>
         </div>
+        <div class="vitrine"><div class="wrap">
+          <div class="ramos" role="group" aria-label="Ver um exemplo por tipo de negócio"><button type="button" aria-pressed="true" data-n="santa-luzia" data-nome="Paróquia Santa Luzia">Paróquia</button><button type="button" aria-pressed="false" data-n="fagulha" data-nome="Fagulha">Restaurante</button><button type="button" aria-pressed="false" data-n="lumi" data-nome="Lumi Odontologia">Clínica</button><button type="button" aria-pressed="false" data-n="nebrina" data-nome="Nebrina">Loja</button><button type="button" aria-pressed="false" data-n="pulso" data-nome="Pulso">Academia</button><button type="button" aria-pressed="false" data-n="patua" data-nome="Patuá">Pet</button></div>
+          <a class="janela" id="janela" href="projetos/santa-luzia/"><picture><source media="(max-width:700px)" srcset="assets/img/projetos/santa-luzia-celular.webp" width="780" height="1400" /><img src="assets/img/projetos/santa-luzia.webp" width="1440" height="900" alt="Página inicial do site Paróquia Santa Luzia" fetchpriority="high" /></picture></a>
+        </div></div>
       </section>
 
       <section class="sec" id="portfolio">
         <div class="wrap">
-          <div class="cabec"><h2>Abra, mexa, teste</h2><p class="sub">Cada projeto tem a cara do negócio. Clique para usar a página inteira, no celular ou no computador.</p></div>
-          <div class="proj">
-          <a class="g" href="projetos/jonathan-barber/" style="--cor:#1b3f94">
-            <div class="tx"><div><h3>Jonathan Barber</h3><p>Barbeiro a domicílio em Guarulhos. O cliente monta o corte no desenho e já chama no Instagram.</p></div><span class="selo">Prévia</span></div>
-            <div class="tela"><img src="assets/img/projetos/jonathan-barber.webp" width="960" height="2442" alt="Página do projeto Jonathan Barber" loading="lazy" /></div>
-          </a>
-          <a class="p" href="projetos/fagulha/" style="--cor:#b2371b">
-            <div class="tx"><div><h3>Fagulha</h3><p>Restaurante de brasa, com cardápio que troca o prato e reserva em uma frase.</p></div><span class="selo">Conceito</span></div>
-            <div class="tela"><img src="assets/img/projetos/fagulha.webp" width="960" height="2728" alt="Página do projeto Fagulha" loading="lazy" /></div>
-          </a>
-          <a class="p" href="projetos/nebrina/" style="--cor:#f3c4b4;--txt:#3b1420">
-            <div class="tx"><div><h3>Nebrina</h3><p>Café especial com a embalagem em 3D: dá para girar e trocar a torra.</p></div><span class="selo">Conceito</span></div>
-            <div class="tela"><img src="assets/img/projetos/nebrina.webp" width="960" height="2352" alt="Página do projeto Nebrina" loading="lazy" /></div>
-          </a>
-          <a class="g" href="https://keltolico.pages.dev/" style="--cor:#131c7a">
-            <div class="tx"><div><h3>Keltolico</h3><p>O site do artista Kelvin Cavalcante funciona como o computador dele.</p></div><span class="selo">Prévia</span></div>
-            <div class="tela"><img src="assets/img/projetos/keltolico.webp" width="960" height="616" alt="Página do projeto Keltolico" loading="lazy" /></div>
-          </a>
-          <a class="g" href="projetos/patua/" style="--cor:#ffd034;--txt:#1a1b3a">
-            <div class="tx"><div><h3>Patuá</h3><p>Pet shop em que o visitante dá banho no Caramelo antes de marcar.</p></div><span class="selo">Conceito</span></div>
-            <div class="tela"><img src="assets/img/projetos/patua.webp" width="960" height="2214" alt="Página do projeto Patuá" loading="lazy" /></div>
-          </a>
-          <a class="p" href="projetos/pulso/" style="--cor:#d7f24a;--txt:#15171a">
-            <div class="tx"><div><h3>Pulso</h3><p>Estúdio de treino com cronômetro de circuito que funciona de verdade.</p></div><span class="selo">Conceito</span></div>
-            <div class="tela"><img src="assets/img/projetos/pulso.webp" width="960" height="2472" alt="Página do projeto Pulso" loading="lazy" /></div>
-          </a>
-          <a class="p" href="projetos/cota-norte/" style="--cor:#2f4a3e">
-            <div class="tx"><div><h3>Cota Norte</h3><p>Arquitetura: arraste a hora e veja o sol entrar na planta.</p></div><span class="selo">Conceito</span></div>
-            <div class="tela"><img src="assets/img/projetos/cota-norte.webp" width="960" height="2370" alt="Página do projeto Cota Norte" loading="lazy" /></div>
-          </a>
-          <a class="g" href="projetos/lumi/" style="--cor:#bfe0e2;--txt:#10353b">
-            <div class="tx"><div><h3>Lumi</h3><p>Dentista sem pressa, com a consulta explicada minuto a minuto e agenda na página.</p></div><span class="selo">Conceito</span></div>
-            <div class="tela"><img src="assets/img/projetos/lumi.webp" width="960" height="2526" alt="Página do projeto Lumi" loading="lazy" /></div>
-          </a>
-          </div>
-          <p class="nota">Prévia: feita para uma pessoa real, ainda sem lançamento oficial. Conceito: a empresa é inventada, para mostrar o que dá para fazer.</p>
+          <div class="cabec"><h2>Projetos</h2><p class="sub">Clique para usar cada site inteiro, no celular ou no computador.</p></div>
+          <h3 class="grupo">Para pessoas e lugares reais</h3>
+          <p class="nota">São prévias, ainda sem lançamento oficial.</p>
+          <ul class="obras reais"><li class="maior"><a href="projetos/santa-luzia/"><figure><img src="assets/img/projetos/santa-luzia.webp" width="1440" height="900" alt="Página inicial do site Paróquia Santa Luzia" loading="lazy" /></figure><div><h4>Paróquia Santa Luzia</h4><p class="ramo">Igreja, Guarulhos</p><p>A próxima missa aparece na primeira tela, com horários das três igrejas, liturgia do dia e álbum de fotos.</p></div></a></li><li><a href="projetos/jonathan-barber/"><figure><img src="assets/img/projetos/jonathan-barber.webp" width="1440" height="900" alt="Página inicial do site Jonathan Barber" loading="lazy" /></figure><div><h4>Jonathan Barber</h4><p class="ramo">Barbeiro a domicílio, Guarulhos</p><p>O cliente conta como é o cabelo e a mensagem sai pronta para o Instagram.</p></div></a></li><li><a href="https://keltolico.pages.dev/"><figure><img src="assets/img/projetos/keltolico.webp" width="1440" height="900" alt="Página inicial do site Keltolico" loading="lazy" /></figure><div><h4>Keltolico</h4><p class="ramo">Artista e ilustrador</p><p>O site do Kelvin Cavalcante funciona como o computador dele.</p></div></a></li></ul>
+          <h3 class="grupo">Projetos conceito</h3>
+          <p class="nota">As empresas são inventadas. Servem para mostrar o que dá para fazer no seu ramo.</p>
+          <ul class="obras"><li><a href="projetos/fagulha/"><figure><img src="assets/img/projetos/fagulha.webp" width="1440" height="900" alt="Página inicial do site Fagulha" loading="lazy" /></figure><div><h4>Fagulha</h4><p class="ramo">Restaurante</p><p>Cardápio com pesos e preços, filtro para restrições e reserva.</p></div></a></li><li><a href="projetos/lumi/"><figure><img src="assets/img/projetos/lumi.webp" width="1440" height="900" alt="Página inicial do site Lumi Odontologia" loading="lazy" /></figure><div><h4>Lumi Odontologia</h4><p class="ramo">Clínica</p><p>Tratamentos em português claro e pedido de horário.</p></div></a></li><li><a href="projetos/nebrina/"><figure><img src="assets/img/projetos/nebrina.webp" width="1440" height="900" alt="Página inicial do site Nebrina" loading="lazy" /></figure><div><h4>Nebrina</h4><p class="ramo">Loja de cafés</p><p>Sacola, assinatura e calculadora de preparo.</p></div></a></li><li><a href="projetos/cota-norte/"><figure><img src="assets/img/projetos/cota-norte.webp" width="1440" height="900" alt="Página inicial do site Cota Norte" loading="lazy" /></figure><div><h4>Cota Norte</h4><p class="ramo">Arquitetura</p><p>Ficha de cada projeto e etapas do trabalho.</p></div></a></li><li><a href="projetos/pulso/"><figure><img src="assets/img/projetos/pulso.webp" width="1440" height="900" alt="Página inicial do site Pulso" loading="lazy" /></figure><div><h4>Pulso</h4><p class="ramo">Estúdio de treino</p><p>Grade da semana com vagas e reserva.</p></div></a></li><li><a href="projetos/patua/"><figure><img src="assets/img/projetos/patua.webp" width="1440" height="900" alt="Página inicial do site Patuá" loading="lazy" /></figure><div><h4>Patuá</h4><p class="ramo">Creche para cães</p><p>Preço por porte e regras de entrada.</p></div></a></li></ul>
         </div>
       </section>
 
@@ -156,7 +130,7 @@
 
       <section class="sec quem" id="quem">
         <div class="wrap">
-          <img src="assets/img/dudu-gravura.webp" width="1000" height="1165" alt="Retrato de Carlos Eduardo em estilo de gravura" loading="lazy" />
+          <img src="assets/img/dudu-cabeca.webp" width="760" height="1174" alt="Retrato de Carlos Eduardo em estilo de gravura" loading="lazy" />
           <div><h2>Você fala direto com quem faz</h2><p>Sou o Carlos Eduardo, estudante de Engenharia de Software e fundador da Cantus Faber. Do primeiro desenho à publicação, é comigo.</p><a class="btn" href="sobre.html">Conhecer o Carlos</a></div>
         </div>
       </section>
@@ -316,8 +290,8 @@
         </div>
       </div>
     </footer>
-    <script src="assets/js/portfolio.js?v=20261227"></script>
-    <script src="assets/js/app.js?v=20261227" defer></script>
-    <script src="assets/js/cordas.js?v=20261227" defer></script>
+    <script src="assets/js/portfolio.js?v=20261229"></script>
+    <script src="assets/js/app.js?v=20261229" defer></script>
+    <script src="assets/js/capa.js?v=20261229" defer></script>
   </body>
 </html>

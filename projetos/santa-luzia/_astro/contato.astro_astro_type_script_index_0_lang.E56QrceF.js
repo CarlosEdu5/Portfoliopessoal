@@ -1,0 +1,4 @@
+var e=document.querySelector(`[data-contato]`);e.hidden=!1;var t=[...e.querySelectorAll(`[required]`)],n=e=>{let t=!e.value.trim();return e.setAttribute(`aria-invalid`,String(t)),document.getElementById(`e-${e.id}`).hidden=!t,!t};for(let e of t)e.addEventListener(`input`,()=>{e.getAttribute(`aria-invalid`)===`true`&&n(e)});e.addEventListener(`submit`,r=>{r.preventDefault();let i=t.filter(e=>!n(e));if(i.length){i[0].focus();return}let a=t=>e.elements.namedItem(t).value.trim(),o=`https://wa.me/${e.dataset.zap}?text=${encodeURIComponent(`Olá! Meu nome é ${a(`nome`)}.
+Assunto: ${a(`assunto`)}
+
+${a(`mensagem`)}`)}`;e.querySelector(`[data-manual]`).href=o,e.querySelector(`[data-retorno]`).hidden=!1,window.open(o,`_blank`,`noopener`)});

@@ -1,15 +1,10 @@
-(function(){
-  var $=function(s){return document.querySelector(s)},L=['Agachamento','Prancha','Polichinelo'],li=[].slice.call(document.querySelectorAll('#lista li')),b=$('#vai'),T=$('.timer'),raf=0,som;
-  function dur(){return +document.querySelector('[name=r]:checked').value}
-  function bip(f,t){try{som=som||new (window.AudioContext||window.webkitAudioContext)();var o=som.createOscillator(),g=som.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,som.currentTime);g.gain.exponentialRampToValueAtTime(.001,som.currentTime+t);o.connect(g).connect(som.destination);o.start();o.stop(som.currentTime+t)}catch(e){}}
-  function zera(){cancelAnimationFrame(raf);raf=0;T.classList.remove('desc');$('#seg').textContent=dur();$('#ex').textContent=L[0];$('#arco').style.strokeDashoffset=0;li.forEach(function(l,i){l.className=i?'':'on'});b.textContent='Começar'}
-  function roda(){var F=[];L.forEach(function(n,i){F.push([dur(),n,i,0]);if(i<L.length-1)F.push([10,'Descanso',i+1,1])});var k=-1,fim=0,ult=-1;
-    function prox(t){k++;if(k>=F.length){raf=0;$('#seg').textContent='0';$('#ex').textContent='Feito!';li.forEach(function(l){l.className='ok'});$('#avisa').textContent='Circuito completo';b.textContent='De novo';bip(880,.7);return false}
-      fim=t+F[k][0]*1000;$('#ex').textContent=F[k][1];$('#avisa').textContent=F[k][1];T.classList.toggle('desc',!!F[k][3]);li.forEach(function(l,i){l.className=i<F[k][2]?'ok':i===F[k][2]?'on':''});bip(F[k][3]?440:760,.35);return true}
-    function q(t){if(k<0||t>=fim)if(!prox(t))return;var r=Math.max(0,fim-t),s=Math.ceil(r/1000);if(s!==ult){ult=s;$('#seg').textContent=s;if(s<4&&s>0)bip(600,.08)}$('#arco').style.strokeDashoffset=1-r/(F[k][0]*1000);raf=requestAnimationFrame(q)}
-    raf=requestAnimationFrame(q);b.textContent='Parar'}
-  b.addEventListener('click',function(){if(raf)zera();else{zera();roda()}});document.querySelectorAll('[name=r]').forEach(function(r){r.addEventListener('change',zera)});zera();
-  var G={Segunda:['6h30','12h15','19h'],'Terça':['7h','18h','20h'],Quarta:['6h30','12h15','19h'],Quinta:['7h','18h','20h'],Sexta:['6h30','12h15','18h']},V=[3,1,5,2,4,2,6,3,1,4,2,5,3,1,4],i=0,tab=$('#tab');
-  Object.keys(G).forEach(function(d){var c=document.createElement('div');c.innerHTML='<b>'+d+'</b>';G[d].forEach(function(h){var v=V[i++],x=document.createElement('button');x.type='button';x.textContent=h;x.setAttribute('aria-label',d+' às '+h);x.setAttribute('aria-pressed','false');x.addEventListener('click',function(){tab.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});$('#esc').textContent=d+' às '+h+': '+(v===1?'última vaga':v+' vagas de 8');$('#quero').disabled=false});c.appendChild(x)});tab.appendChild(c)});
-  $('#quero').addEventListener('click',function(){$('#esc').textContent='Este é um projeto conceito, então a aula não foi marcada de verdade.'});
-})();
+// Grade da semana: dia, filtro por tipo e reserva de vaga (demonstração).
+const D=['Seg','Ter','Qua','Qui','Sex','Sáb'],DN=['segunda','terça','quarta','quinta','sexta','sábado'],A='Lia Prado,Caio Menezes,Bruna Sato'.split(',');
+const base=[['06:30','Força',0],['07:30','Circuito',1],['12:15','Mobilidade',2],['18:30','Boxe',1],['19:30','Força',0],['20:30','Circuito',2]],alt=[['06:30','Circuito',1],['07:30','Mobilidade',2],['12:15','Força',0],['18:30','Força',0],['19:30','Boxe',1]];
+const G=D.map((_,d)=>(d===5?[['08:00','Corrida',2],['09:30','Força',0],['10:45','Mobilidade',2]]:d%2?alt:base).map(([h,t,p],i)=>({h,t,p:A[p],v:[4,0,7,2,1,9][(d*2+i)%6],eu:false})));
+const dias=document.getElementById('dias'),ul=document.getElementById('lista'),av=document.getElementById('aviso'),tp=document.getElementById('tipo');let d=(new Date().getDay()+6)%7;if(d>5)d=0;
+D.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label',DN[i]);b.onclick=()=>{d=i;av.textContent='';pinta()};dias.append(b)});
+function pinta(){[...dias.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===d));ul.replaceChildren();const L=G[d].filter(a=>!tp.value||a.t===tp.value);
+if(!L.length){const l=document.createElement('li');l.className='nada';l.textContent=`Não há aula de ${tp.value.toLowerCase()} nesse dia. Tente outro dia da semana.`;ul.append(l)}
+L.forEach(a=>{const l=document.createElement('li');const s=a.v?(a.v===1?'1 vaga':a.v+' vagas'):'Turma cheia';l.innerHTML=`<time>${a.h}</time><b>${a.t}</b><span>${a.p}</span><span class="${a.v&&a.v<3?'pouca':''}">${s}</span>`;const b=document.createElement('button');b.type='button';b.textContent=a.eu?'Desmarcar':a.v?'Reservar':'Cheia';b.disabled=!a.v&&!a.eu;b.setAttribute('aria-pressed',a.eu);b.setAttribute('aria-label',`${b.textContent} ${a.t}, ${DN[d]}, ${a.h}`);b.onclick=()=>{a.eu=!a.eu;a.v+=a.eu?-1:1;av.textContent=a.eu?`Vaga marcada: ${a.t}, ${DN[d]}, às ${a.h}. Esta página é uma demonstração.`:'Reserva desfeita.';const i=[...ul.children].indexOf(l);pinta();ul.children[i].querySelector('button').focus()};l.append(b);ul.append(l)})}
+tp.addEventListener('change',()=>{av.textContent='';pinta()});pinta();

@@ -3,27 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nebrina · Café especial em grão, da serra</title>
-<meta name="description" content="Três torras de café especial em grão. Escolha a sua, veja a embalagem de todos os lados e monte a assinatura.">
+<title>Nebrina · Cafés especiais torrados toda terça</title>
+<meta name="description" content="Cafés de quatro regiões do Brasil, com origem, altitude e processo na etiqueta. Torra às terças e envio às quartas.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3c4b4">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
-<link rel="stylesheet" href="../selo.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../selo.css"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <aside class="selo-cf" aria-label="Sobre esta página"><span>Projeto conceito: a empresa é fictícia</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
-<div id="tudo" data-torra="clara">
-<header class="topo"><a class="marca" href="#conteudo">nebrina</a><nav aria-label="Principal"><a href="#preparo">Preparo</a><a class="bt" href="#assinatura">Assinar</a></nav></header>
+
+<p class="faixa">Torra às terças, envio às quartas. Frete grátis acima de R$ 150.</p>
+<header class="topo"><div class="larg"><a class="marca" href="#conteudo">Nebrina</a><button class="menu-bt" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Principal"><a href="#cafes">Cafés</a><a href="#assinatura">Assinatura</a><a href="#preparo">Preparo</a><a href="#origem">Origem</a><a href="#atacado">Para empresas</a></nav>
+<button class="sacola-bt" type="button" id="abre">Sacola <span class="num" id="qtd">0</span></button></div></header>
 <main id="conteudo">
-<section class="hero"><h1><span>Café</span> <span>que</span> <span>acorda</span> <span>cedo</span></h1>
-<div class="palco"><canvas id="cena" role="img" aria-label="Embalagem do café Nebrina em 3D. Arraste para girar."></canvas><p class="dica">Arraste para girar</p></div>
-<div class="escolha"><p id="desc" aria-live="polite">Leve e floral, com acidez de fruta amarela. Boa para coador.</p><div role="group" aria-label="Torra"><button type="button" data-t="clara" aria-pressed="true">Clara</button><button type="button" data-t="media" aria-pressed="false">Média</button><button type="button" data-t="escura" aria-pressed="false">Escura</button></div><a class="bt cheio" href="#assinatura">Assinar esta torra</a></div></section>
-<section class="gosto" aria-labelledby="t-g"><h2 id="t-g">O que você vai sentir</h2><dl id="barras"><div><dt>Acidez</dt><dd><i></i></dd></div><div><dt>Doçura</dt><dd><i></i></dd></div><div><dt>Corpo</dt><dd><i></i></dd></div><div><dt>Amargor</dt><dd><i></i></dd></div></dl></section>
-<section class="preparo" id="preparo" aria-labelledby="t-p"><h2 id="t-p">Quantas xícaras hoje?</h2><div class="conta"><div class="xic"><button type="button" id="menos" aria-label="Uma xícara a menos">−</button><output id="n">2</output><button type="button" id="mais" aria-label="Uma xícara a mais">+</button></div><p><b id="gr">24 g</b> de café moído médio</p><p><b id="ml">360 ml</b> de água quente, sem ferver</p><p><b id="te">3 min</b> no coador, em três voltas</p></div><img src="coado.webp" width="960" height="640" alt="Água caindo de uma chaleira branca no coador" loading="lazy"><img src="mesa.webp" width="960" height="640" alt="Café servido num copo, com grãos sobre a mesa" loading="lazy"></section>
-<section class="assina" id="assinatura" aria-labelledby="t-a"><h2 id="t-a">Chega antes de acabar</h2><form id="f"><fieldset><legend>Quanto por mês</legend><label><input type="radio" name="q" value="250" checked><span>250 g</span></label><label><input type="radio" name="q" value="500"><span>500 g</span></label><label><input type="radio" name="q" value="1000"><span>1 kg</span></label></fieldset><p class="tot"><span id="qual">Torra clara, 250 g por mês</span><b id="pr">R$ 42</b></p><button class="bt cheio" type="submit">Começar assinatura</button><p role="status" id="ok"></p></form></section>
-</main><footer><span>Nebrina Cafés</span><span>Serra da Mantiqueira, MG</span><span>Fotos: StockSnap, licença CC0</span></footer></div>
-<script src="app.js" defer></script></body></html>
+<section class="hero"><img src="cereja.webp" width="1800" height="1200" alt="Mãos segurando cerejas de café maduras, na lavoura" fetchpriority="high">
+<div class="larg"><h1>Café especial, do pé à sua xícara</h1><p>Quatro lotes brasileiros desta safra. Você sabe de onde veio, quem processou e quando foi torrado.</p><a class="bt cheio" href="#cafes">Ver os cafés</a></div></section>
+
+<section class="cafes" id="cafes" aria-labelledby="t-c"><div class="larg"><div class="cab"><h2 id="t-c">Cafés desta torra</h2><p>Pacotes de 250 g, com a data da torra impressa. Consuma em até 60 dias.</p></div><ul class="lotes"><li class="lote"><figure><img src="saca.webp" width="900" height="1350" alt="Mãos separando grãos sobre uma saca de café" loading="lazy"></figure>
+<div class="et"><h3>Caparaó</h3><b class="num">R$ 54</b></div><p class="notas">Jabuticaba, melado, cacau</p>
+<dl><div><dt>Origem</dt><dd>Espírito Santo</dd></div><div><dt>Altitude</dt><dd>1.250 m</dd></div><div><dt>Variedade</dt><dd>Catuaí amarelo</dd></div><div><dt>Processo</dt><dd>Natural</dd></div></dl>
+<form data-id="caparao" data-nome="Caparaó" data-preco="54"><label class="sr" for="m-caparao">Moagem do Caparaó</label><select id="m-caparao" name="moagem"><option>Em grãos</option><option>Coador</option><option>Prensa</option><option>Espresso</option></select><button class="bt" type="submit">Adicionar</button></form></li>
+<li class="lote"><figure><img src="tanque.webp" width="1200" height="800" alt="Cerejas de café maduras em um tanque" loading="lazy"></figure>
+<div class="et"><h3>Mantiqueira</h3><b class="num">R$ 58</b></div><p class="notas">Pêssego, mel, baunilha</p>
+<dl><div><dt>Origem</dt><dd>Minas Gerais</dd></div><div><dt>Altitude</dt><dd>1.180 m</dd></div><div><dt>Variedade</dt><dd>Bourbon amarelo</dd></div><div><dt>Processo</dt><dd>Honey</dd></div></dl>
+<form data-id="mantiqueira" data-nome="Mantiqueira" data-preco="58"><label class="sr" for="m-mantiqueira">Moagem do Mantiqueira</label><select id="m-mantiqueira" name="moagem"><option>Em grãos</option><option>Coador</option><option>Prensa</option><option>Espresso</option></select><button class="bt" type="submit">Adicionar</button></form></li>
+<li class="lote"><figure><img src="graos.webp" width="1200" height="800" alt="Grãos de café torrados vistos de perto" loading="lazy"></figure>
+<div class="et"><h3>Chapada Diamantina</h3><b class="num">R$ 62</b></div><p class="notas">Limão-cravo, caramelo, chá preto</p>
+<dl><div><dt>Origem</dt><dd>Bahia</dd></div><div><dt>Altitude</dt><dd>1.300 m</dd></div><div><dt>Variedade</dt><dd>Catuaí vermelho</dd></div><div><dt>Processo</dt><dd>Lavado</dd></div></dl>
+<form data-id="chapada" data-nome="Chapada Diamantina" data-preco="62"><label class="sr" for="m-chapada">Moagem do Chapada Diamantina</label><select id="m-chapada" name="moagem"><option>Em grãos</option><option>Coador</option><option>Prensa</option><option>Espresso</option></select><button class="bt" type="submit">Adicionar</button></form></li>
+<li class="lote"><figure><img src="xicara.webp" width="1200" height="800" alt="Xícara de café preto sobre fundo claro" loading="lazy"></figure>
+<div class="et"><h3>Descafeinado</h3><b class="num">R$ 52</b></div><p class="notas">Avelã, cacau, rapadura</p>
+<dl><div><dt>Origem</dt><dd>Sul de Minas</dd></div><div><dt>Altitude</dt><dd>1.050 m</dd></div><div><dt>Variedade</dt><dd>Mundo Novo</dd></div><div><dt>Processo</dt><dd>Natural</dd></div></dl>
+<form data-id="descafeinado" data-nome="Descafeinado" data-preco="52"><label class="sr" for="m-descafeinado">Moagem do Descafeinado</label><select id="m-descafeinado" name="moagem"><option>Em grãos</option><option>Coador</option><option>Prensa</option><option>Espresso</option></select><button class="bt" type="submit">Adicionar</button></form></li></ul></div></section>
+
+<section class="assin" id="assinatura" aria-labelledby="t-a"><div class="larg"><figure><img src="chaleira.webp" width="1000" height="1500" alt="Água quente caindo da chaleira sobre o coador" loading="lazy"></figure><div><h2 id="t-a">Assinatura sem amarra</h2><p>A cada entrega, um lote diferente. Pause, pule ou cancele quando quiser, sem multa.</p>
+<form id="assina"><fieldset><legend>Quanto café você toma?</legend><label><input type="radio" name="q" value="1" checked><span><b>1 pacote</b>Até uma xícara por dia</span></label><label><input type="radio" name="q" value="2"><span><b>2 pacotes</b>Duas a três xícaras por dia</span></label><label><input type="radio" name="q" value="4"><span><b>4 pacotes</b>Casa cheia ou escritório</span></label></fieldset>
+<fieldset class="linha"><legend>Com que frequência?</legend><label><input type="radio" name="f" value="15 dias"><span>A cada 15 dias</span></label><label><input type="radio" name="f" value="mês" checked><span>Todo mês</span></label></fieldset>
+<p class="total" aria-live="polite" id="valor"></p><button class="bt cheio" type="submit">Colocar assinatura na sacola</button></form></div></div></section>
+
+<section class="preparo" id="preparo" aria-labelledby="t-p"><div class="larg"><div><h2 id="t-p">Receita para a sua xícara</h2><p>Escolha o método e a quantidade. Os números são o ponto de partida da nossa equipe de torra.</p>
+<form id="receita"><label>Método<select name="m"><option value="coador">Coador V60</option><option value="chemex">Chemex</option><option value="prensa">Prensa francesa</option><option value="espresso">Espresso</option></select></label><label>Xícaras<select name="x"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></form>
+<dl class="medidas" aria-live="polite"><div><dt>Café</dt><dd id="r-c"></dd></div><div><dt id="r-al">Água</dt><dd id="r-a"></dd></div><div><dt>Temperatura</dt><dd id="r-t"></dd></div><div><dt>Tempo</dt><dd id="r-d"></dd></div></dl><p id="r-n"></p></div>
+<figure><img src="chemex.webp" width="1300" height="867" alt="Café coado em uma Chemex, com uma caneca ao lado" loading="lazy"></figure></div></section>
+
+<section class="origem" id="origem" aria-labelledby="t-o"><div class="larg"><h2 id="t-o">O processo muda o sabor</h2><div class="proc">
+<article><img src="lavagem.webp" width="1300" height="867" alt="Cerejas de café sendo movidas com rodo na lavagem" loading="lazy"><h3>Lavado</h3><p>A polpa sai antes de secar. O café fica mais limpo e ácido.</p></article>
+<article><img src="coador.webp" width="1300" height="867" alt="Coador com café passando" loading="lazy"><h3>Honey</h3><p>Seca com parte do mel da fruta. O café fica doce e macio.</p></article>
+<article><img src="terreiro.webp" width="1300" height="867" alt="Cerejas de café secando no terreiro" loading="lazy"><h3>Natural</h3><p>Seca inteiro, ao sol. O café fica encorpado e frutado.</p></article></div></div></section>
+
+<section class="atacado" id="atacado" aria-labelledby="t-e"><div class="larg"><div><h2 id="t-e">Cafeterias e escritórios</h2><p>A partir de 5 kg por mês, com perfil de torra próprio, treinamento de barra e entrega semanal na Grande São Paulo.</p><figure><img src="moinho.webp" width="1100" height="733" alt="Moinho manual e uma caneca de café" loading="lazy"></figure></div>
+<form class="campos" data-demo="{nome}, pedido de {kg} kg por mês para {empresa}."><label class="todo">Empresa<input name="empresa" autocomplete="organization" required></label><label>Seu nome<input name="nome" autocomplete="name" required></label><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Consumo por mês, em kg<input type="number" name="kg" min="5" value="5" required></label><label>Uso<select name="uso"><option>Cafeteria</option><option>Escritório</option><option>Restaurante</option></select></label><button class="bt cheio todo" type="submit">Pedir tabela de preços</button><p class="retorno todo" role="status"></p></form></div></section>
+
+<section class="faq" aria-labelledby="t-f"><div class="larg"><h2 id="t-f">Entrega e trocas</h2><dl><div><dt>Quando chega?</dt><dd>De 1 a 3 dias úteis na capital de São Paulo e de 3 a 8 no resto do Brasil, a contar de quarta-feira.</dd></div><div><dt>Quanto custa o frete?</dt><dd>R$ 18 para todo o Brasil. Acima de R$ 150, é grátis.</dd></div><div><dt>E se eu não gostar?</dt><dd>Trocamos o primeiro pacote por outro lote. É só escrever em até 15 dias.</dd></div></dl></div></section>
+</main>
+<footer><div class="larg"><a class="marca" href="#conteudo">Nebrina</a><nav aria-label="Rodapé"><a href="#cafes">Cafés</a><a href="#assinatura">Assinatura</a><a href="#atacado">Para empresas</a></nav><p>Torrefação na Barra Funda, São Paulo. Fotos: Burst, uso livre</p></div></footer>
+<dialog id="sacola" aria-labelledby="t-s"><div class="sc-cab"><h2 id="t-s">Sua sacola</h2><button type="button" id="fecha">Fechar</button></div><ul id="itens"></ul><div class="sc-pe"><dl id="somas"></dl><button class="bt cheio" type="button" id="finaliza">Finalizar compra</button><p class="retorno" role="status" id="ok"></p></div></dialog>
+<script src="../base.js" defer></script><script src="app.js" defer></script>
+</body></html>

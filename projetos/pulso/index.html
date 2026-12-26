@@ -3,25 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulso · Treino em grupo de 45 minutos em Santo André</title>
-<meta name="description" content="Estúdio de treino em Santo André. Turmas de até oito pessoas e 45 minutos por aula. Teste um circuito agora.">
+<title>Pulso · Estúdio de treino em Pinheiros</title>
+<meta name="description" content="Aulas de força, circuito, boxe e mobilidade em turmas de até 12 pessoas. Veja a grade da semana e reserve a sua vaga.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#d7f24a">
+<meta name="theme-color" content="#111412">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Archivo:wght@400;600&display=swap">
-<link rel="stylesheet" href="../selo.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../selo.css"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <aside class="selo-cf" aria-label="Sobre esta página"><span>Projeto conceito: a empresa é fictícia</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
-<header class="topo"><a class="marca" href="#conteudo">PULSO</a><nav aria-label="Principal"><a href="#circuito">Circuito</a><a href="#turmas">Turmas</a><a class="bt" href="#turmas">Aula teste</a></nav></header>
+<header class="topo"><div class="larg"><a class="marca" href="#conteudo">Pulso</a><button class="menu-bt" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav class="nav" id="nav" aria-label="Principal"><a href="#grade">Horários</a><a href="#aulas">Aulas</a><a href="#planos">Planos</a><a href="#estudio">O estúdio</a></nav><a class="bt cheio" href="#teste">Aula de teste</a></div></header>
 <main id="conteudo">
-<section class="hero"><img src="costas.webp" width="960" height="637" alt="Costas de uma mulher forte de top preto" fetchpriority="high"><h1 aria-label="45 minutos e pronto"><span>45 min</span><span>e pronto</span></h1><p>Treino em grupo em Santo André, com até oito pessoas por turma. A professora sabe o seu nome.</p><svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 60H330l22-14 20 14h40l16 12 26-68 30 112 22-56h60l22-14 20 14h250l16 12 26-68 30 112 22-56H1200"/></svg></section>
-<section class="circ" id="circuito" aria-labelledby="t-c"><div class="ct"><h2 id="t-c">Teste um circuito aí mesmo</h2><p>Três exercícios, sem equipamento. Pare se sentir dor.</p><fieldset><legend>Ritmo</legend><label><input type="radio" name="r" value="20" checked><span>Leve, 20 s</span></label><label><input type="radio" name="r" value="30"><span>Médio, 30 s</span></label><label><input type="radio" name="r" value="40"><span>Forte, 40 s</span></label></fieldset></div>
-<div class="timer"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="132"/><circle cx="150" cy="150" r="132" id="arco" pathLength="1"/></svg><div><b id="seg">20</b><span id="ex">Agachamento</span></div><button type="button" class="bt cheio" id="vai">Começar</button><p class="so" role="status" id="avisa"></p></div><ol id="lista"><li class="on">Agachamento</li><li>Prancha</li><li>Polichinelo</li></ol></section>
-<section class="fotos"><figure><img src="sala.webp" width="960" height="640" alt="Sala de treino clara, com bicicletas e barra" loading="lazy"></figure><h2>Sala clara, música alta, ninguém olhando torto</h2><figure><img src="trx.webp" width="960" height="640" alt="Homem treinando com fitas de suspensão" loading="lazy"></figure></section>
-<section class="turmas" id="turmas" aria-labelledby="t-t"><h2 id="t-t">Escolha a sua turma</h2><div class="tab" id="tab" role="group" aria-label="Turmas da semana"></div><div class="res"><p id="esc" role="status">Toque num horário para ver a vaga.</p><button type="button" class="bt" id="quero" disabled>Marcar aula teste</button></div></section>
-</main><footer><b>PULSO</b><span>Centro, Santo André</span><span>Fotos: StockSnap, licença CC0</span></footer>
-<script src="app.js" defer></script></body></html>
+<section class="hero"><img src="prancha.webp" width="1800" height="1200" alt="Aluna faz prancha lateral na sala, com halteres ao fundo" fetchpriority="high"><div class="larg"><h1>Treino em turma de até 12 pessoas</h1><p>Força, circuito, boxe e mobilidade em Pinheiros. Aulas de 50 minutos, e a primeira é grátis.</p><div class="bts"><a class="bt cheio" href="#teste">Marcar aula de teste</a><a class="bt" href="#grade">Ver horários</a></div></div></section>
+
+<section class="grade" id="grade" aria-labelledby="t-g"><div class="larg"><div class="cab"><h2 id="t-g">Horários da semana</h2><label>Mostrar<select id="tipo"><option value="">Todas as aulas</option><option>Força</option><option>Circuito</option><option>Boxe</option><option>Mobilidade</option><option>Corrida</option></select></label></div>
+<div class="dias" role="group" aria-label="Dia da semana" id="dias"></div><ul id="lista"></ul><p class="retorno" role="status" id="aviso"></p></div></section>
+
+<section class="aulas" id="aulas" aria-labelledby="t-a"><div class="larg"><h2 id="t-a">As cinco aulas</h2><p class="abre">Todo treino tem versão para quem está começando e para quem volta de lesão. O professor ajusta a carga com você, na hora.</p>
+<div class="tipos">
+<article><img src="halteres.webp" width="1200" height="800" alt="Halteres organizados em fila" loading="lazy"><div><h3>Força</h3><p>Agachar, empurrar, puxar e carregar. Ciclos de seis semanas, com a carga anotada.</p></div></article>
+<article><img src="medicine.webp" width="1300" height="867" alt="Aluna ergue uma bola de peso acima da cabeça" loading="lazy"><div><h3>Circuito</h3><p>Estações de 40 segundos que misturam força e fôlego.</p></div></article>
+<article><img src="saco.webp" width="1300" height="867" alt="Dois alunos treinam golpes com aparador" loading="lazy"><div><h3>Boxe</h3><p>Técnica, saco e aparador. Sem luta entre alunos. Emprestamos a luva.</p></div></article>
+<article><img src="alonga.webp" width="1200" height="800" alt="Alunas alongam sentadas no chão" loading="lazy"><div><h3>Mobilidade</h3><p>Quadril, coluna e ombro. Boa para quem passa o dia sentado.</p></div></article>
+<article><img src="corrida.webp" width="1300" height="867" alt="Grupo corre junto em um parque" loading="lazy"><div><h3>Corrida</h3><p>Sábado de manhã no parque Villa-Lobos, com três ritmos.</p></div></article></div></div></section>
+
+<section class="planos" id="planos" aria-labelledby="t-p"><div class="larg"><div><h2 id="t-p">Planos</h2><p>Sem taxa de matrícula e sem fidelidade. Para cancelar, avise até o dia 5 e o mês seguinte não é cobrado.</p></div>
+<table><thead><tr><th scope="col">Plano</th><th scope="col">Aulas</th><th scope="col">Por aula</th><th scope="col">Valor</th></tr></thead><tbody><tr><th scope="row">Avulsa</th><td>1, vale 30 dias</td><td>R$ 65</td><td>R$ 65</td></tr><tr><th scope="row">Duas por semana</th><td>8 por mês</td><td>R$ 48</td><td>R$ 389 por mês</td></tr><tr><th scope="row">Livre</th><td>Sem limite</td><td>Depende de você</td><td>R$ 549 por mês</td></tr></tbody></table></div></section>
+
+<section class="estudio" id="estudio" aria-labelledby="t-e"><div class="larg"><figure class="gd"><img src="sala-nova.webp" width="1800" height="1200" alt="Sala do estúdio com bicicletas, barras e piso de borracha" loading="lazy"></figure><div class="tx"><h2 id="t-e">Quem treina aqui</h2><p>Gente de 19 a 71 anos, a maioria sem histórico de academia. Antes da primeira aula, conversamos sobre dor, cirurgia e remédio.</p></div><figure><img src="grupo.webp" width="1300" height="867" alt="Cinco alunas de corpos e idades diferentes encostadas na parede do estúdio" loading="lazy"></figure>
+<dl><div><dt>Professores</dt><dd>Lia Prado, Caio Menezes e Bruna Sato, todos com CREF ativo e exposto na recepção.</dd></div><div><dt>Vestiário</dt><dd>Quatro chuveiros, armário com cadeado e toalha por R$ 5.</dd></div><div><dt>Como chegar</dt><dd>Rua dos Pinheiros, a 400 m do metrô Fradique Coutinho. Bicicletário na entrada e convênio com estacionamento.</dd></div><div><dt>Faltou?</dt><dd>Desmarque até 4 horas antes e a aula volta para o seu saldo.</dd></div></dl></div></section>
+
+<section class="teste" id="teste" aria-labelledby="t-t"><img src="boxe.webp" width="1300" height="867" alt="Aluna sorri com luvas de boxe, em guarda" loading="lazy"><div class="larg"><div><h2 id="t-t">Venha fazer uma aula</h2><p>É grátis e não pede cartão. Traga tênis e uma garrafa de água.</p>
+<form class="campos" data-demo="{nome}, pedido de aula de {aula} para {dia:dia}."><label>Nome<input name="nome" autocomplete="name" required></label><label>Celular<input type="tel" name="cel" autocomplete="tel" required></label><label>Aula<select name="aula"><option>Força</option><option>Circuito</option><option>Boxe</option><option>Mobilidade</option><option>Corrida</option></select></label><label>Dia<input type="date" name="dia" required></label><label class="todo">Alguma dor ou lesão?<input name="obs"></label><button class="bt cheio todo" type="submit">Marcar aula de teste</button><p class="retorno todo" role="status"></p></form></div></div></section>
+</main><footer><div class="larg"><a class="marca" href="#conteudo">Pulso</a><nav aria-label="Rodapé"><a href="#grade">Horários</a><a href="#aulas">Aulas</a><a href="#planos">Planos</a><a href="#estudio">O estúdio</a></nav><p>Pinheiros, São Paulo. Segunda a sexta, das 6h às 21h30. Sábado, das 8h às 12h. Fotos: Burst, uso livre</p></div></footer><script src="../base.js" defer></script><script src="app.js" defer></script></body></html>

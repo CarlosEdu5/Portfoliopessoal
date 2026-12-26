@@ -34,8 +34,6 @@
   if(hero&&hov&&!calm){hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;hero.style.setProperty('--mx',x+'px');hero.style.setProperty('--my',y+'px');
     if(mark)mark.style.transform='translate('+((x/r.width-.5)*-24)+'px,'+((y/r.height-.5)*-24)+'px) rotate('+((x/r.width-.5)*6)+'deg)'})}
   // palavra que muda no título
-  var rot=$('#rot');
-  if(rot&&!calm){var W=['trazem clientes','passam confiança','vendem por você','carregam rápido'],n=0;setInterval(function(){rot.classList.add('out');setTimeout(function(){n=(n+1)%W.length;rot.textContent=W[n];rot.classList.remove('out')},350)},2600)}
   // faixa em movimento
   var mq=$('.marq div');if(mq)mq.innerHTML+=mq.innerHTML;
   // planos

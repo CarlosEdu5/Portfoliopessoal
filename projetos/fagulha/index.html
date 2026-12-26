@@ -3,34 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fagulha · Restaurante de brasa na Vila Madalena</title>
-<meta name="description" content="Carnes, legumes e pães feitos na brasa. Veja o cardápio e reserve a sua mesa no Fagulha.">
+<title>Fagulha · Cozinha de lenha na Vila Madalena</title>
+<meta name="description" content="Cortes nacionais, peixe e legumes assados em lenha de laranjeira. Veja o cardápio com pesos e preços e reserve a sua mesa.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#b2371b">
+<meta name="theme-color" content="#14110f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Instrument+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="../selo.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../selo.css"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <aside class="selo-cf" aria-label="Sobre esta página"><span>Projeto conceito: a empresa é fictícia</span><a href="/#portfolio">Voltar para a Cantus Faber</a></aside>
-<header class="topo"><a class="marca" href="#conteudo">Fagulha</a><nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a class="bt" href="#reserva">Reservar mesa</a></nav></header>
+<header class="topo"><div class="larg">
+  <a class="marca" href="#conteudo">Fagulha</a>
+  <button class="menu-bt" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#cozinha">A cozinha</a><a href="#eventos">Eventos</a><a href="#visita">Endereço e horários</a></nav>
+  <a class="bt cheio" href="#reserva">Reservar</a>
+</div></header>
 <main id="conteudo">
-<section class="hero"><canvas id="brasa" aria-hidden="true"></canvas>
-<h1>Tudo aqui passa pelo fogo</h1>
-<div class="prato"><img src="costela.webp" width="960" height="720" alt="Costela assada na brasa sobre pedra escura" fetchpriority="high"></div>
-<p>Restaurante de brasa na Vila Madalena. Jantar de terça a sábado, a partir das 19h.</p><a class="bt cheio" href="#reserva">Reservar mesa</a></section>
-<section class="cardapio" id="cardapio" aria-labelledby="t-c"><h2 id="t-c">O cardápio de hoje</h2>
-<div class="carta"><ul id="lista">
-<li data-f="costela"><button type="button" aria-pressed="true"><b>Costela de seis horas</b><span>R$ 98</span><em>Fogo baixo, sal grosso e ervas do quintal</em></button></li>
-<li data-f="bife"><button type="button" aria-pressed="false"><b>Filé com aspargo tostado</b><span>R$ 112</span><em>Tomate assado e molho da própria carne</em></button></li>
-<li data-f="ferro"><button type="button" aria-pressed="false"><b>Vieira no ferro</b><span>R$ 76</span><em>Selada na manteiga, com pão da casa</em></button></li>
-<li data-f="passe"><button type="button" aria-pressed="false"><b>Menu do passe</b><span>R$ 210</span><em>Cinco pratos escolhidos pela cozinha</em></button></li></ul>
-<div class="foto" id="foto"><img src="costela.webp" width="960" height="720" alt=""></div></div></section>
-<section class="casa" id="casa" aria-labelledby="t-casa"><img src="mesa.webp" width="960" height="640" alt="Mesa posta com taças, pão e um prato servido" loading="lazy"><div><h2 id="t-casa">Sente perto da brasa</h2><p>O balcão tem dez lugares e fica de frente para o fogo. As mesas do salão são melhores para grupos. Diga na reserva qual você prefere.</p></div><img src="gente.webp" width="960" height="720" alt="Amigos dividindo a comida, vistos de cima" loading="lazy"></section>
-<section class="reserva" id="reserva" aria-labelledby="t-r"><h2 id="t-r">Sua mesa está quase pronta</h2>
-<form id="f"><p class="frase">Quero uma mesa para <label><span class="so">Pessoas</span><select name="p"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label> pessoas, <label><span class="so">Dia</span><select name="d"></select></label>, às <label><span class="so">Hora</span><select name="h"><option>19:00</option><option selected>20:00</option><option>21:00</option><option>22:00</option></select></label>, <label><span class="so">Lugar</span><select name="l"><option>no balcão</option><option>no salão</option></select></label>.</p><button class="bt cheio" type="submit">Pedir reserva</button><p role="status" id="ok"></p></form></section>
-</main><footer><b>Fagulha</b><span>Vila Madalena, São Paulo</span><span>Fotos: StockSnap, licença CC0</span></footer>
-<script src="app.js" defer></script></body></html>
+<section class="hero">
+  <img src="fogo.webp" width="1800" height="1200" alt="Corte bovino sobre a grelha, com o fogo subindo ao lado" fetchpriority="high">
+  <div class="larg">
+    <h1>Cozinha de lenha na Vila Madalena</h1>
+    <p>Cortes nacionais, peixe do dia e legumes de produtor, assados em lenha de laranjeira.</p>
+    <form class="rapida" id="rapida" aria-label="Começar uma reserva">
+      <label>Pessoas<select name="pessoas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label>Dia<input type="date" name="dia" required></label>
+      <label>Hora<select name="hora"><option>12:30</option><option>13:30</option><option>19:00</option><option selected>20:00</option><option>21:00</option><option>22:00</option></select></label>
+      <button class="bt cheio" type="submit">Continuar reserva</button>
+    </form>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="t-c"><div class="larg">
+  <div class="cab"><h2 id="t-c">Cardápio</h2>
+    <fieldset class="filtro"><legend class="sr">Destacar pratos</legend>
+      <label><input type="checkbox" value="v"><span>Vegetarianos</span></label>
+      <label><input type="checkbox" value="g"><span>Sem glúten</span></label></fieldset></div>
+  <p class="sr" role="status" id="aviso"></p>
+  <div class="carta">
+    <div>
+      <h3>Para começar</h3>
+      <ul>
+        <li data-t="v"><b>Pão de fermentação natural</b><span class="num">24</span><p>Manteiga queimada e sal de Mossoró. <i>V</i></p></li>
+        <li data-t="v g"><b>Cenoura na cinza</b><span class="num">42</span><p>Coalhada fresca, mel de jataí e castanha-de-caju. <i>V</i> <i>SG</i></p></li>
+        <li data-t="g"><b>Tartar de patinho</b><span class="num">58</span><p>Cortado na faca, gema curada, chips de mandioca. <i>SG</i></p></li>
+        <li data-t="g"><b>Linguiça da casa, 180 g</b><span class="num">46</span><p>Porco e erva-doce, com vinagrete de tomate assado. <i>SG</i></p></li>
+      </ul>
+      <h3>Acompanhamentos</h3>
+      <ul class="curta">
+        <li data-t="v g"><b>Batata ao murro na brasa</b><span class="num">32</span></li>
+        <li data-t="v g"><b>Farofa de milho e cebola</b><span class="num">24</span></li>
+        <li data-t="v g"><b>Aspargo tostado e limão</b><span class="num">38</span></li>
+        <li data-t="v g"><b>Folhas do dia</b><span class="num">28</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Da grelha</h3>
+      <ul>
+        <li data-t="g"><b>Ancho maturado 30 dias, 400 g</b><span class="num">148</span><p>Gado angus do Rio Grande do Sul. <i>SG</i></p></li>
+        <li data-t="g"><b>Tomahawk, 1,1 kg</b><span class="num">389</span><p>Para três pessoas. Leva 50 minutos no fogo. <i>SG</i></p></li>
+        <li data-t="g"><b>Costela de seis horas, 500 g</b><span class="num">126</span><p>Assada longe da chama, glaceada no próprio caldo. <i>SG</i></p></li>
+        <li data-t="g"><b>Peixe do dia inteiro</b><span class="num">132</span><p>Na folha de bananeira. Pergunte a espécie e o porto. <i>SG</i></p></li>
+        <li data-t="v"><b>Couve-flor inteira</b><span class="num">74</span><p>Assada na brasa, molho romesco com pão. <i>V</i></p></li>
+      </ul>
+      <h3>Para fechar</h3>
+      <ul class="curta">
+        <li data-t="v g"><b>Abacaxi na brasa e sorvete de coco</b><span class="num">36</span></li>
+        <li data-t="v"><b>Pudim de pão com cachaça</b><span class="num">34</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="nota">Preços em reais. V: vegetariano. SG: sem glúten na receita, feito na mesma cozinha que usa trigo. Serviço opcional de 12%. Avise alergias na reserva.</p>
+</div></section>
+
+<section class="fotos" aria-label="Pratos da grelha"><div class="larg">
+  <figure><img src="ancho.webp" width="1300" height="867" alt="Ancho com as marcas da grelha" loading="lazy"></figure>
+  <figure><img src="tomahawk.webp" width="1300" height="867" alt="Tomahawk cru sobre a grelha, com espetos e aspargos" loading="lazy"></figure>
+  <figure><img src="salmao.webp" width="1200" height="800" alt="Filé de peixe assando sobre a grelha" loading="lazy"></figure>
+</div></section>
+
+<section class="cozinha" id="cozinha" aria-labelledby="t-k"><div class="larg">
+  <figure class="alta"><img src="passe-novo.webp" width="1000" height="1400" alt="Pratos alinhados no passe da cozinha" loading="lazy"></figure>
+  <div>
+    <h2 id="t-k">O que entra na cozinha</h2>
+    <dl>
+      <div><dt>Lenha</dt><dd>Laranjeira de poda, seca por doze meses. Queima longa e fumaça leve.</dd></div>
+      <div><dt>Carne</dt><dd>Compramos a peça inteira e desossamos aqui. A maturação é feita na casa, de 21 a 45 dias.</dd></div>
+      <div><dt>Legumes</dt><dd>Três produtores de Ibiúna e Piedade, com entrega às terças e sextas.</dd></div>
+      <div><dt>Vinhos</dt><dd>62 rótulos, metade do Brasil e do Uruguai. Taça a partir de R$ 34. Rolha R$ 90 por garrafa.</dd></div>
+    </dl>
+  </div>
+  <figure class="larga"><img src="lenha.webp" width="1200" height="800" alt="Lenha cortada e empilhada" loading="lazy"></figure>
+  <figure class="larga"><img src="corte.webp" width="1300" height="867" alt="Cozinheiro de avental segura um corte cru em uma tábua" loading="lazy"></figure>
+</div></section>
+
+<section class="eventos" id="eventos" aria-labelledby="t-e">
+  <img src="salao.webp" width="1600" height="900" alt="Salão do restaurante à noite, com as luminárias acesas" loading="lazy">
+  <div class="larg"><h2 id="t-e">Salão reservado para até 38 pessoas</h2>
+  <p>Almoços de empresa, aniversários e jantares fechados, com menu de quatro tempos a partir de R$ 260 por pessoa. O espaço tem entrada própria e banheiro acessível.</p>
+  <a class="bt" href="#reserva" data-evento>Pedir proposta de evento</a></div>
+</section>
+
+<section class="reserva" id="reserva" aria-labelledby="t-r"><div class="larg">
+  <div><h2 id="t-r">Reservas</h2>
+    <p>Seguramos a mesa por 15 minutos. Para mais de oito pessoas, use o assunto Evento.</p>
+    <figure><img src="mesa-posta.webp" width="1400" height="788" alt="Mesa posta com taças e guardanapo" loading="lazy"></figure></div>
+  <form class="campos" data-demo="{nome}, pedido para {pessoas} pessoa(s), {dia:dia}, às {hora}.">
+    <label>Assunto<select name="assunto"><option>Mesa</option><option>Evento</option></select></label>
+    <label>Pessoas<input type="number" name="pessoas" min="1" max="38" value="2" required></label>
+    <label>Dia<input type="date" name="dia" required></label>
+    <label>Hora<select name="hora"><option>12:30</option><option>13:30</option><option>19:00</option><option selected>20:00</option><option>21:00</option><option>22:00</option></select></label>
+    <label>Nome<input name="nome" autocomplete="name" required></label>
+    <label>Celular<input type="tel" name="cel" autocomplete="tel" required></label>
+    <label class="todo">Alergias, cadeirinha ou acesso para cadeira de rodas<textarea name="obs"></textarea></label>
+    <button class="bt cheio todo" type="submit">Pedir reserva</button>
+    <p class="retorno todo" role="status"></p>
+  </form>
+</div></section>
+
+<section class="visita" id="visita" aria-labelledby="t-v"><div class="larg">
+  <figure><img src="janela.webp" width="1000" height="1250" alt="Mesa junto à janela, com vista para a rua" loading="lazy"></figure>
+  <div><h2 id="t-v">Endereço e horários</h2>
+    <p class="end">Rua Harmonia, Vila Madalena<br>São Paulo</p>
+    <table><caption class="sr">Horários de funcionamento</caption><tbody>
+      <tr><th scope="row">Segunda</th><td>Fechado</td></tr>
+      <tr><th scope="row">Terça a quinta</th><td>19h às 23h</td></tr>
+      <tr><th scope="row">Sexta e sábado</th><td>12h às 15h30 e 19h à 0h</td></tr>
+      <tr><th scope="row">Domingo</th><td>12h às 17h</td></tr></tbody></table>
+    <p>A cozinha para de receber pedidos 30 minutos antes de fechar. Manobrista no jantar, R$ 35. A estação Vila Madalena fica a 12 minutos a pé.</p></div>
+</div></section>
+</main>
+<footer><div class="larg"><a class="marca" href="#conteudo">Fagulha</a><nav aria-label="Rodapé"><a href="#cardapio">Cardápio</a><a href="#reserva">Reservas</a><a href="#eventos">Eventos</a></nav><p>Fotos: Burst, uso livre</p></div></footer>
+<script src="../base.js" defer></script><script src="app.js" defer></script>
+</body></html>
