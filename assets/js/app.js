@@ -39,6 +39,9 @@
   // planos
   var pl=$('#plans');
   if(pl)pl.innerHTML=(window.PLANOS||[]).map(function(p){return '<article class="plan gl" data-r>'+(p.destaque?'<span class="badge">Mais escolhido</span>':'')+'<h3>'+p.nome+'</h3><p class="d">'+p.desc+'</p><div class="price"><small>a partir de </small>R$ '+p.preco+'<small> '+p.periodo+'</small></div><ul>'+p.itens.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul><button class="btn'+(p.destaque?'':' solid')+'" data-plano="'+p.nome+'">Quero este plano</button></article>'}).join('');
+  // manutenção
+  var mt=$('#manut');
+  if(mt)mt.innerHTML=(window.MANUTENCAO||[]).map(function(m){return '<li><h4>'+m.nome+'</h4><p>'+m.desc+'</p><b class="valor">R$ '+m.preco+'<small>'+m.periodo+'</small></b><button class="btn" data-plano="Manutenção '+m.nome+'">Quero esta<span class="sr">: manutenção '+m.nome+'</span></button></li>'}).join('');
   // portfólio
   var grid=$('#cards'),P=window.PROJETOS||[];
   if(grid){

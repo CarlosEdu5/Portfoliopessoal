@@ -39,7 +39,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261233" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -71,7 +71,7 @@
     <main id="conteudo">
       <section class="capa" id="inicio">
         <div class="wrap">
-          <h1>Sites profissionais para pequenos negócios</h1>
+          <h1>Sites profissionais <span>para pequenos negócios</span></h1>
           <div class="ao-lado">
             <span class="simbolo" role="img" aria-label="Logo da Cantus Faber"></span>
             <p>Feitos sob medida, do desenho à publicação, para o cliente encontrar você e chamar no WhatsApp.</p>
@@ -137,7 +137,24 @@
         <div class="wrap">
           <div class="cabec"><h2>Preço claro, sem surpresa</h2><p class="sub">Escolha o ponto de partida. O valor final é confirmado na proposta, de acordo com o que o seu projeto pede.</p></div>
           <div class="plans" id="plans"></div>
-          <p class="note">Valores iniciais por projeto (manutenção por mês). Forma de pagamento combinada na proposta.</p>
+          <div class="extra">
+            <div><h3>Recursos avançados</h3><p>Um deles já vem no plano Avançado. Os outros entram na proposta, se fizerem sentido para o seu negócio.</p></div>
+            <ul class="recursos">
+              <li><h4>Agendamento online</h4><p>O cliente escolhe o dia e o horário, e o compromisso cai na sua agenda.</p></li>
+              <li><h4>Pedido pelo WhatsApp</h4><p>Catálogo com carrinho: o pedido chega montado, com itens e total.</p></li>
+              <li><h4>Pagamento no site</h4><p>Pix e cartão, por um serviço de pagamento no seu nome.</p></li>
+              <li><h4>Painel para você editar</h4><p>Troque preços, fotos e textos por conta própria, sem mexer em código.</p></li>
+              <li><h4>Área do cliente</h4><p>Login para acompanhar pedidos, aulas ou documentos.</p></li>
+              <li><h4>Atendimento com IA</h4><p>Um assistente responde às dúvidas comuns e passa o resto para você.</p></li>
+              <li><h4>Integrações</h4><p>O site conversa com planilhas, e-mail, agenda e outras ferramentas que você já usa.</p></li>
+              <li><h4>Mais de um idioma</h4><p>O mesmo site em português, inglês ou espanhol.</p></li>
+            </ul>
+          </div>
+          <div class="extra">
+            <div><h3>Manutenção</h3><p>Depois de publicado, a gente cuida do site por mês. É opcional.</p></div>
+            <ul class="manut" id="manut"></ul>
+          </div>
+          <p class="note">Valores iniciais. Domínio, taxas de pagamento e outros serviços de terceiros são cobrados à parte, por quem os oferece. A forma de pagamento é combinada na proposta.</p>
         </div>
       </section>
 
@@ -175,7 +192,7 @@
             <details>
               <summary>Preciso ter domínio e hospedagem?</summary>
               <div class="in">
-                Não. No plano Completo a gente configura isso. Se você já tem,
+                Não. Nos planos Completo e Avançado a gente configura isso. Se você já tem,
                 conectamos ao novo site.
               </div>
             </details>
@@ -259,7 +276,10 @@
                   <option>Ainda não sei</option>
                   <option>Essencial</option>
                   <option>Completo</option>
-                  <option>Manutenção</option>
+                  <option>Avançado</option>
+                  <option>Manutenção Básica</option>
+                  <option>Manutenção Padrão</option>
+                  <option>Manutenção Completa</option>
                 </select></label
               >
             </div>
@@ -315,8 +335,8 @@
         </div>
       </div>
     </footer>
-    <script src="assets/js/portfolio.js?v=20261229"></script>
-    <script src="assets/js/app.js?v=20261229" defer></script>
+    <script src="assets/js/portfolio.js?v=20261233"></script>
+    <script src="assets/js/app.js?v=20261233" defer></script>
     <script src="assets/js/capa.js?v=20261230" defer></script>
   </body>
 </html>

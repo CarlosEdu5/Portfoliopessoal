@@ -7,7 +7,18 @@ const POLITICA_VERSAO = '2026-12-18';
 
 const LIMITE_POR_HORA = 8; // tentativas por pessoa, por hora
 const MAX_CORPO = 8 * 1024; // bytes
-const PLANOS = ['Ainda não sei', 'Essencial', 'Completo', 'Manutenção'];
+// Opção do formulário -> plano gravado. O banco só aceita os quatro nomes da direita, então o Avançado e
+// os tipos de manutenção entram no mais próximo, com a escolha exata no começo da mensagem.
+const PLANOS = new Map([
+  ['Ainda não sei', 'Ainda não sei'],
+  ['Essencial', 'Essencial'],
+  ['Completo', 'Completo'],
+  ['Avançado', 'Completo'],
+  ['Manutenção', 'Manutenção'],
+  ['Manutenção Básica', 'Manutenção'],
+  ['Manutenção Padrão', 'Manutenção'],
+  ['Manutenção Completa', 'Manutenção'],
+]);
 
 const CABECALHOS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -116,11 +127,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) campos.email = 'Informe um e-mail válido.';
     if (telefone && (telefone.length > 20 || !/^[0-9+()\-.\s]{8,20}$/.test(telefone)))
       campos.telefone = 'Confira o telefone.';
-    if (!PLANOS.includes(plano)) campos.plano = 'Escolha um plano da lista.';
+    if (!PLANOS.has(plano)) campos.plano = 'Escolha um plano da lista.';
     if (mensagem.length < 10 || mensagem.length > 2000) campos.mensagem = 'Conte um pouco mais (de 10 a 2000 caracteres).';
     if (d.aceite !== true) campos.aceite = 'É preciso concordar com a Política de Privacidade.';
     if (!/^[A-Za-z0-9-]{8,64}$/.test(idem)) campos.idem = 'Recarregue a página e tente de novo.';
     if (Object.keys(campos).length) return resp(400, { ok: false, campos });
+
+    const planoGravado = PLANOS.get(plano);
+    const mensagemGravada = (planoGravado === plano ? mensagem : `[Interesse: ${plano}] ${mensagem}`).slice(0, 2000);
 
     // Grava. Se a mesma chave (idem) já foi gravada, não duplica: responde sucesso do mesmo jeito.
     const agora = new Date().toISOString();
@@ -129,7 +143,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
        VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)
        ON CONFLICT (idem) DO NOTHING`
     )
-      .bind(idem, nome, email, telefone || null, plano, mensagem, agora, POLITICA_VERSAO)
+      .bind(idem, nome, email, telefone || null, planoGravado, mensagemGravada, agora, POLITICA_VERSAO)
       .run();
     const novo = !!(r.meta && r.meta.changes > 0);
     // O aviso sai depois da resposta: se falhar, a pessoa não percebe e o contato já está salvo.
